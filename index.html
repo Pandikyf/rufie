@@ -1660,7 +1660,7 @@
 
   </div>
 
-  <div class="ded-moroz" id="dedMoroz">
+   <div class="ded-moroz" id="dedMoroz">
     <div class="ded-staff"></div>
     <div class="ded-body"></div>
     <div class="ded-arm left"><div class="ded-glove"></div></div>
@@ -2381,12 +2381,10 @@
   }
 
   // ===== ПОЗДРАВЛЕНИЯ ДЛЯ ВСЕХ (JSONBin.io) =====
-  const JSONBIN_BIN_ID = '6b312b9820bef432c7480c0e
-';
-  const JSONBIN_MASTER_KEY = 'В$2a$10$J73rfcE5iFn9TeuEMrOmSeAq/Pq4i9YGJ2Rt2oqvxtXQlcyKT49eG';
-  const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
-  const congratsList = document.getElementById('congratsList');
 
+   const JSONBIN_BIN_ID = '6b312b9820bef432c7480c0e';
+  const JSONBIN_MASTER_KEY = '$2a$10$J73rfcE5iFn9TeuEMrOmSeAq/Pq4i9YGJ2Rt2oqvxtXQlcyKT49eG';
+  const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
   async function loadCongrats() {
     try {
       const res = await fetch(JSONBIN_URL + '/latest', {
