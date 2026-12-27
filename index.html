@@ -110,13 +110,14 @@
   .btn { border: 2px solid #ffd700; background: transparent; color: #ffd700; margin-top: 1.2rem; }
   .btn:hover { background: #ffd700; color: #090a0f; box-shadow: 0 0 25px #ffd700; transform: scale(1.05); }
 
-  .tree { position: relative; width: 240px; height: 320px; margin: 30px auto 0; }
+  .tree { position: relative; width: 240px; height: 320px; margin: 30px auto 0; cursor: pointer; transition: filter 0.4s ease; }
   .tree-layer {
     position: absolute; left: 50%; transform: translateX(-50%);
     width: 0; height: 0;
     border-left: 90px solid transparent; border-right: 90px solid transparent;
     border-bottom: 110px solid #1e7a3c;
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    transition: border-bottom-color 0.4s ease, filter 0.4s ease;
   }
   .tree-layer.l1 { top: 0; border-left-width: 70px; border-right-width: 70px; border-bottom-width: 90px; }
   .tree-layer.l2 { top: 70px; border-left-width: 95px; border-right-width: 95px; border-bottom-width: 110px; }
@@ -131,6 +132,27 @@
     animation: starPulse 1.5s ease-in-out infinite;
   }
   @keyframes starPulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.2); } }
+  .tree.lit { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6)); }
+  .tree.lit .tree-layer {
+    border-bottom-color: #2a9d4a;
+    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.7));
+  }
+  .tree-ornament {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #ffd700 60%, #e0a800 100%);
+    box-shadow: 0 0 8px #ffd700;
+    opacity: 0.4;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .tree.lit .tree-ornament {
+    opacity: 1;
+    animation: ornamentBlink 1.2s ease-in-out infinite;
+  }
+  @keyframes ornamentBlink {
+    0%, 100% { box-shadow: 0 0 8px #ffd700; transform: scale(1); }
+    50% { box-shadow: 0 0 20px #ffd700, 0 0 30px #ff6b6b; transform: scale(1.2); }
+  }
 
   .countdown { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; justify-content: center; }
   .countdown-box {
@@ -168,37 +190,16 @@
     position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
     width: 36px; height: 14px; border-bottom: 3px solid #222; border-radius: 0 0 50% 50%;
   }
-.snowman-button {
-  position: absolute; left: 50%; transform: translateX(-50%);
-  width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #555 0%, #222 70%, #000 100%);
-  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
-  z-index: 4;
-}
-.snowman-button.b1 { bottom: 190px; }
-.snowman-button.b2 { bottom: 165px; }
-.snowman-button.b3 { bottom: 140px; }    position: absolute; bottom: 196px; left: 50%; transform: translateX(-50%);
-    width: 100px; height: 15px; background: #e63946; border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    z-index: 5;
+  .snowman-button {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #555 0%, #222 70%, #000 100%);
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
+    z-index: 4;
   }
-  .snowman-scarf::after {
-    content: ''; position: absolute; top: 7px; right: 6px;
-    width: 12px; height: 28px; background: #e63946; border-radius: 4px;
-    transform: rotate(6deg);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  }
-.snowman-button {
-  position: absolute; left: 50%; transform: translateX(-50%);
-  width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #555 0%, #222 70%, #000 100%);
-  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
-  z-index: 4;
-}
-.snowman-button.b1 { bottom: 190px; }
-.snowman-button.b2 { bottom: 165px; }
-.snowman-button.b3 { bottom: 140px; }
-
+  .snowman-button.b1 { bottom: 190px; }
+  .snowman-button.b2 { bottom: 165px; }
+  .snowman-button.b3 { bottom: 140px; }
   .snowman-hat {
     position: absolute; bottom: 300px; left: 50%; transform: translateX(-50%);
     width: 80px; height: 50px; background: #222; border-radius: 50% 50% 0 0;
@@ -457,22 +458,20 @@
     content: ''; position: absolute; top: 3px; left: 3px; width: 7px; height: 7px;
     background: radial-gradient(circle at 30% 30%, #333 0%, #000 80%); border-radius: 50%;
   }
-
-.parrot-beak {
-  position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
-  width: 0; height: 0;
-  border-left: 9px solid transparent; border-right: 9px solid transparent;
-  border-top: 17px solid #f39c12;
-  border-radius: 3px; z-index: 3;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-}
-.parrot-beak::after {
-  content: ''; position: absolute; top: -15px; left: -5px;
-  width: 0; height: 0;
-  border-left: 5px solid transparent; border-right: 5px solid transparent;
-  border-top: 10px solid #e67e22; border-radius: 2px;
-}
-
+  .parrot-beak {
+    position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 9px solid transparent; border-right: 9px solid transparent;
+    border-top: 17px solid #f39c12;
+    border-radius: 3px; z-index: 3;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+  }
+  .parrot-beak::after {
+    content: ''; position: absolute; top: -15px; left: -5px;
+    width: 0; height: 0;
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-top: 10px solid #e67e22; border-radius: 2px;
+  }
   .parrot-crest {
     position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
     width: 18px; height: 22px;
@@ -513,16 +512,16 @@
   }
   .parrot-feet::before { left: 2px; } .parrot-feet::after { right: 2px; }
   .parrot-scarf {
-  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-  width: 64px; height: 14px; background: #d62828; border-radius: 8px; z-index: 4;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-.parrot-scarf::after {
-  content: ''; position: absolute; top: 6px; right: -8px;
-  width: 10px; height: 26px; background: #d62828; border-radius: 4px;
-  transform: rotate(8deg);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    width: 64px; height: 14px; background: #d62828; border-radius: 8px; z-index: 4;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .parrot-scarf::after {
+    content: ''; position: absolute; top: 6px; right: -8px;
+    width: 10px; height: 26px; background: #d62828; border-radius: 4px;
+    transform: rotate(8deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
   .parrot-speech {
     background: #fff; color: #222; padding: 10px 14px; border-radius: 18px;
     font-size: 0.9rem; font-weight: 600; max-width: 210px; text-align: center;
@@ -669,14 +668,14 @@
     .parrot-eye.left { left: 8px; }
     .parrot-eye.right { right: 8px; }
     .parrot-eye::after { width: 5px; height: 5px; top: 2px; left: 2px; }
-    .parrot-beak { top: 16px; border-left-width: 6px; border-right-width: 6px; border-top-width: 11px; }
+    .parrot-beak { top: 19px; border-left-width: 6px; border-right-width: 6px; border-top-width: 11px; }
     .parrot-beak::after { top: -10px; left: -3px; border-left-width: 3px; border-right-width: 3px; border-top-width: 7px; }
     .parrot-crest { width: 12px; height: 15px; top: -7px; }
     .parrot-wing { width: 16px; height: 28px; top: 34px; }
     .parrot-tail { height: 22px; bottom: -15px; width: 7px; }
     .parrot-feet { width: 24px; height: 8px; bottom: 4px; }
     .parrot-feet::before, .parrot-feet::after { width: 10px; height: 8px; }
-    .parrot-scarf { bottom: 28px; width: 42px; height: 10px; }
+    .parrot-scarf { bottom: 20px; width: 42px; height: 10px; }
     .parrot-scarf::after { width: 7px; height: 18px; top: 4px; right: -6px; }
     .branch { width: 140px; height: 10px; bottom: 14px; left: -6px; }
     .branch-snow { width: 134px; height: 7px; bottom: 20px; }
@@ -686,7 +685,7 @@
     .parrot-speech { max-width: 140px; font-size: 0.7rem; padding: 7px 10px; }
     .parrot-wrapper { bottom: 8px; left: 8px; }
 
-    /* КУЗЯ */
+    /* КУЗЯ — хвост приделан к телу, усы из морды */
     .cat-wrapper { bottom: auto; top: 95px; left: 12px; }
     .cat { width: 72px; height: 64px; }
     .cat-body { width: 64px; height: 39px; }
@@ -699,18 +698,25 @@
     .cat-eye.right { right: 11px; }
     .cat-eye::after { width: 3px; height: 3px; }
     .cat-nose { width: 6px; height: 5px; bottom: 9px; }
-    .cat-whisker { width: 16px; bottom: 10px; }
-    .cat-whisker.left1 { left: -6px; }
-    .cat-whisker.left2 { left: -6px; bottom: 7px; }
-    .cat-whisker.right1 { right: -6px; }
-    .cat-whisker.right2 { right: -6px; bottom: 7px; }
-    .cat-tail { width: 10px; height: 30px; right: -18px; bottom: 3px; }
+    .cat-whisker { width: 14px; bottom: 10px; }
+    .cat-whisker.left1 { left: 2px; transform: rotate(-8deg); }
+    .cat-whisker.left2 { left: 2px; bottom: 7px; transform: rotate(8deg); }
+    .cat-whisker.right1 { right: 2px; transform: rotate(8deg); }
+    .cat-whisker.right2 { right: 2px; bottom: 7px; transform: rotate(-8deg); }
+    .cat-tail {
+      width: 10px; height: 26px;
+      right: -14px; bottom: 2px;
+      border-radius: 50% 50% 50% 0;
+      transform-origin: bottom right;
+    }
     .cat-speech { max-width: 130px; font-size: 0.7rem; padding: 7px 10px; margin-bottom: 4px; }
 
-    /* СНЕГОВИК — шарф на шее */
+    /* СНЕГОВИК — пуговки */
     .snowman { margin-top: 160px; }
-    .snowman-scarf { bottom: 196px; width: 92px; height: 13px; }
-    .snowman-scarf::after { width: 10px; height: 24px; top: 6px; }
+    .snowman-button { width: 11px; height: 11px; }
+    .snowman-button.b1 { bottom: 190px; }
+    .snowman-button.b2 { bottom: 168px; }
+    .snowman-button.b3 { bottom: 146px; }
 
     /* ОСТАЛЬНОЕ */
     .moon { width: 56px; height: 56px; top: 24px; right: 24px; }
@@ -721,10 +727,6 @@
     .family-btn { font-size: 0.82rem; padding: 0.5rem 0.9rem; }
     h1 { font-size: clamp(1.6rem, 8vw, 2.6rem); }
     .subtitle { font-size: 0.95rem; }
-    .snowman-button { width: 11px; height: 11px; }
-    .snowman-button.b1 { bottom: 190px; }
-    .snowman-button.b2 { bottom: 168px; }
-    .snowman-button.b3 { bottom: 146px; }
   }
 </style>
 </head>
@@ -776,12 +778,20 @@
       <h1>🎄 С Новым Годом! 🎄</h1>
       <p class="subtitle">Пусть этот год принесёт счастье, удачу и много поводов для радости!</p>
 
-      <div class="tree">
+      <div class="tree" id="tree" onclick="lightTree()">
         <div class="tree-star">⭐</div>
         <div class="tree-layer l1"></div>
         <div class="tree-layer l2"></div>
         <div class="tree-layer l3"></div>
         <div class="tree-trunk"></div>
+        <div class="tree-ornament" style="top: 40px; left: 50%; transform: translateX(-50%);"></div>
+        <div class="tree-ornament" style="top: 95px; left: 35%;"></div>
+        <div class="tree-ornament" style="top: 95px; right: 35%;"></div>
+        <div class="tree-ornament" style="top: 155px; left: 28%;"></div>
+        <div class="tree-ornament" style="top: 155px; right: 28%;"></div>
+        <div class="tree-ornament" style="top: 155px; left: 50%; transform: translateX(-50%);"></div>
+        <div class="tree-ornament" style="top: 215px; left: 22%;"></div>
+        <div class="tree-ornament" style="top: 215px; right: 22%;"></div>
       </div>
 
       <div class="countdown" id="countdown">
@@ -826,10 +836,6 @@
         <div class="snowman-button b1"></div>
         <div class="snowman-button b2"></div>
         <div class="snowman-button b3"></div>
-        <div class="snowman-button b1"></div>
-        <div class="snowman-button b2"></div>
-        <div class="snowman-button b3"></div>
-        <div class="snowman-hat"></div>
         <div class="snowman-hat"></div>
       </div>
     </section>
@@ -931,6 +937,8 @@
       </div>
     </div>
   </div>
+
+
 <script>
   const starsEl = document.getElementById('stars');
   for (let i = 0; i < 120; i++) {
@@ -1070,7 +1078,7 @@
     clickDing();
   }
   document.addEventListener('click', (e) => {
-    if (e.target.closest('button, .panda-wrapper, .parrot-wrapper, .cat-wrapper, .snowman')) {
+    if (e.target.closest('button, .panda-wrapper, .parrot-wrapper, .cat-wrapper, .snowman, .tree')) {
       bumpClick();
     }
   });
@@ -1146,6 +1154,12 @@
     if (e.key === 'Enter') addWish();
   });
 
+  function lightTree() {
+    const tree = document.getElementById('tree');
+    tree.classList.toggle('lit');
+    clickDing();
+  }
+
   function snowmanTalk() {
     const phrases = [
       "Снеговик говорит: С Новым Годом! ⛄",
@@ -1155,7 +1169,6 @@
     ];
     const text = phrases[Math.floor(Math.random() * phrases.length)];
     say(text, 0.9, 1);
-    launchConfetti();
   }
 
   const phrases = [
@@ -1270,14 +1283,15 @@
     musicStarted = true;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      // Jingle Bells (E E E / E E E / E G C D E)
       const notes = [
-        440,440,440,440,440,440,494,440,392,392,392,392,392,392,440,392,
-        349,349,349,349,349,349,392,349,330,330,330,330,330,330,349,330,
-        294,294,294,294,294,294,330,294,262,262,262,262,262,262,294,262
+        659,659,659, 659,659,659, 659,784,523,587,659,
+        698,698,698,698, 698,659,659,659, 659,587,587,659,587,784
       ];
-      const durations = [0.3,0.3,0.6,0.3,0.3,0.6,0.3,0.3,0.3,0.3,0.6,0.3,0.3,0.6,0.3,0.3,
-                         0.3,0.3,0.6,0.3,0.3,0.6,0.3,0.3,0.3,0.3,0.6,0.3,0.3,0.6,0.3,0.3,
-                         0.3,0.3,0.6,0.3,0.3,0.6,0.3,0.3,0.3,0.3,0.6,0.3,0.3,0.6,0.3,0.3];
+      const durations = [
+        0.35,0.35,0.7, 0.35,0.35,0.7, 0.35,0.35,0.35,0.35,0.7,
+        0.35,0.35,0.35,0.35, 0.35,0.35,0.35,0.35, 0.35,0.35,0.35,0.35,0.35,0.7
+      ];
       let time = audioCtx.currentTime + 0.5;
       notes.forEach((freq, i) => {
         const o = audioCtx.createOscillator();
@@ -1286,7 +1300,7 @@
         o.frequency.value = freq;
         o.connect(g); g.connect(audioCtx.destination);
         g.gain.setValueAtTime(0.0001, time);
-        g.gain.exponentialRampToValueAtTime(0.08, time + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.09, time + 0.02);
         g.gain.exponentialRampToValueAtTime(0.0001, time + durations[i]);
         o.start(time);
         o.stop(time + durations[i]);
