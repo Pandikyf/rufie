@@ -34,7 +34,6 @@
   }
   @keyframes shoot { 0% { opacity: 1; transform: translate(0,0) rotate(45deg); } 100% { opacity: 0; transform: translate(-600px,600px) rotate(45deg); } }
 
-  /* Иней на углах */
   .frost-tl, .frost-tr, .frost-bl, .frost-br {
     position: fixed; width: 180px; height: 180px; pointer-events: none; z-index: 2;
     opacity: 0.5;
@@ -61,7 +60,6 @@
   }
   .santa-svg { width: 100%; height: 100%; }
 
-  /* Гирлянда */
   .garland {
     position: fixed; top: 0; left: 0; right: 0; height: 40px;
     z-index: 50; pointer-events: none;
@@ -81,7 +79,6 @@
   @keyframes blink { 0%,100% { opacity: 0.35; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.1); } }
   .garland.dancing .bulb { animation: blink 0.35s ease-in-out infinite; }
 
-  /* Кнопка музыки */
   .music-btn {
     position: fixed; top: 55px; right: 15px; z-index: 60;
     width: 44px; height: 44px; border-radius: 50%;
@@ -92,7 +89,6 @@
   }
   .music-btn:hover { background: #ffd700; color: #090a0f; }
 
-  /* Меню навигации */
   .nav-menu {
     position: fixed; top: 55px; left: 50%; transform: translateX(-50%);
     z-index: 60; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
@@ -105,7 +101,6 @@
   }
   .nav-menu a:hover { background: #ffd700; color: #090a0f; }
 
-  /* Счётчик кликов */
   .click-counter {
     position: fixed; top: 55px; left: 15px; z-index: 60;
     background: rgba(0,0,0,0.5); border: 1px solid #ffd700;
@@ -149,7 +144,6 @@
   .snow-btn { border: 2px solid #b06bff; background: rgba(176,107,255,0.1); color: #b06bff; margin-top: 1rem; }
   .snow-btn:hover { background: #b06bff; color: #090a0f; box-shadow: 0 0 20px #b06bff; transform: scale(1.05); }
 
-  /* ===== ЁЛКА ===== */
   .tree { position: relative; width: 240px; height: 320px; margin: 30px auto 0; cursor: pointer; transition: filter 0.4s ease; perspective: 600px; }
   .tree-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s ease; transform-style: preserve-3d; }
   .tree.spin .tree-inner { animation: treeSpin 3s linear infinite; }
@@ -189,7 +183,6 @@
     50% { box-shadow: 0 0 20px #ffd700, 0 0 30px #ff6b6b; transform: scale(1.2); }
   }
 
-  /* ===== ПОДАРКИ ПОД ЁЛКОЙ ===== */
   .gifts { display: flex; gap: 14px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
   .gift { position: relative; width: 60px; height: 56px; cursor: pointer; transition: transform 0.3s ease; }
   .gift:hover { transform: scale(1.1) rotate(-4deg); }
@@ -230,7 +223,6 @@
   }
   .gift-wish.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  /* ===== ОТСЧЁТ ===== */
   .countdown { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; justify-content: center; }
   .countdown-box {
     background: rgba(0,0,0,0.45); border: 1px solid #ffd700;
@@ -240,7 +232,6 @@
   .countdown-num { font-size: 2rem; font-weight: 800; color: #ffd700; }
   .countdown-label { font-size: 0.75rem; color: #ccc; text-transform: uppercase; letter-spacing: 1px; }
 
-  /* ===== СНЕГОВИК ===== */
   .snowman { position: relative; width: 180px; height: 220px; margin-top: 160px; cursor: pointer; transition: transform 0.3s ease; z-index: 5; }
   .snowman:hover { transform: scale(1.05); }
   .snowman-part {
@@ -283,65 +274,107 @@
     height: 14px; background: #222; border-radius: 6px;
   }
 
-  /* ===== СНЕГУРОЧКА ===== */
   .snegurochka-block {
     margin-top: 60px; display: flex; flex-direction: column; align-items: center;
   }
   .snegurochka {
-    position: relative; width: 130px; height: 190px;
+    position: relative; width: 150px; height: 220px;
     cursor: pointer; transition: transform 0.3s ease;
   }
   .snegurochka:hover { transform: scale(1.05); }
+   .sneg-bow {
+    position: absolute; top: 8px; right: 14px; width: 24px; height: 16px; z-index: 6;
+  }
+  .sneg-bow::before, .sneg-bow::after {
+    content: ''; position: absolute; top: 0; width: 13px; height: 15px;
+    background: #4ecdc4; border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .sneg-bow::before { left: 0; transform: rotate(-20deg); }
+  .sneg-bow::after { right: 0; transform: rotate(20deg); }
+  .sneg-kokoshnik {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 50px;
+    background: linear-gradient(180deg, #4ecdc4 0%, #2a9d8f 100%);
+    border-radius: 50% 50% 0 0;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    clip-path: polygon(0% 100%, 10% 30%, 25% 10%, 50% 0%, 75% 10%, 90% 30%, 100% 100%);
+  }
+  .sneg-kokoshnik::before {
+    content: '❄'; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    font-size: 0.9rem; color: #fff; text-shadow: 0 0 6px #fff;
+  }
   .sneg-head {
     position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 70px; height: 70px;
+    width: 80px; height: 80px;
     background: radial-gradient(circle at 40% 35%, #ffe0d0 0%, #ffd0b8 60%, #e8b090 100%);
     border-radius: 50%;
     box-shadow: inset -4px -4px 10px rgba(0,0,0,0.15);
-    z-index: 3;
-  }
-  .sneg-hat {
-    position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-    width: 76px; height: 40px;
-    background: linear-gradient(180deg, #4ecdc4 0%, #2a9d8f 100%);
-    border-radius: 50% 50% 0 0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     z-index: 4;
   }
-  .sneg-hat::after {
-    content: ''; position: absolute; bottom: 0; left: -6px; right: -6px;
-    height: 10px; background: #fff; border-radius: 6px;
+  .sneg-eye {
+    position: absolute; top: 32px; width: 9px; height: 9px;
+    background: #222; border-radius: 50%; z-index: 5;
   }
-  .sneg-eye { position: absolute; top: 28px; width: 8px; height: 8px; background: #222; border-radius: 50%; z-index: 5; }
-  .sneg-eye.left { left: 18px; } .sneg-eye.right { right: 18px; }
+  .sneg-eye.left { left: 20px; } .sneg-eye.right { right: 20px; }
+  .sneg-eye::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 3px; height: 3px; background: #fff; border-radius: 50%;
+  }
+  .sneg-lash {
+    position: absolute; top: 27px; width: 12px; height: 3px;
+    background: #222; border-radius: 2px; z-index: 5;
+  }
+  .sneg-lash.left { left: 17px; transform: rotate(-8deg); }
+  .sneg-lash.right { right: 17px; transform: rotate(8deg); }
   .sneg-mouth {
-    position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
-    width: 22px; height: 10px; border-bottom: 2px solid #c0392b; border-radius: 0 0 50% 50%; z-index: 5;
+    position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 10px; border-bottom: 2px solid #c0392b;
+    border-radius: 0 0 50% 50%; z-index: 5;
   }
   .sneg-blush {
-    position: absolute; top: 40px; width: 14px; height: 8px;
+    position: absolute; top: 46px; width: 16px; height: 9px;
     background: radial-gradient(ellipse, rgba(255,120,120,0.6) 0%, rgba(255,120,120,0) 70%);
     border-radius: 50%; z-index: 5;
   }
   .sneg-blush.left { left: 8px; } .sneg-blush.right { right: 8px; }
   .sneg-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 90px; height: 120px;
+    width: 100px; height: 140px;
     background: linear-gradient(180deg, #4ecdc4 0%, #2a9d8f 60%, #1e7a6a 100%);
-    border-radius: 45px 45px 20px 20px;
+    border-radius: 50px 50px 20px 20px;
     box-shadow: inset -6px -8px 14px rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.3);
+    z-index: 2;
   }
   .sneg-body::before {
-    content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
-    width: 60px; height: 16px; background: #fff; border-radius: 8px;
+    content: ''; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    width: 70px; height: 20px; background: #fff; border-radius: 10px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
-  .sneg-arm {
-    position: absolute; bottom: 70px; width: 30px; height: 14px;
-    background: #2a9d8f; border-radius: 7px; z-index: 2;
+  .sneg-body::after {
+    content: ''; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 30px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
   }
-  .sneg-arm.left { left: -18px; transform: rotate(20deg); }
-  .sneg-arm.right { right: -18px; transform: rotate(-20deg); }
+  .sneg-pattern {
+    position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+    font-size: 1.4rem; color: #fff; opacity: 0.7; z-index: 3;
+    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+  }
+  .sneg-arm {
+    position: absolute; bottom: 80px; width: 34px; height: 16px;
+    background: #2a9d8f; border-radius: 8px; z-index: 3;
+  }
+  .sneg-arm.left { left: -20px; transform: rotate(20deg); }
+  .sneg-arm.right { right: -20px; transform: rotate(-20deg); }
+  .sneg-mitten {
+    position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #e8e8e8 60%, #c0c0c0 100%);
+    border-radius: 50%;
+  }
   .call-santa-btn {
     margin-top: 18px; padding: 0.7rem 1.4rem; border-radius: 50px;
     border: 2px solid #d62828; background: rgba(214,40,40,0.15); color: #ff6b6b;
@@ -349,57 +382,144 @@
   }
   .call-santa-btn:hover { background: #d62828; color: #fff; box-shadow: 0 0 20px #d62828; }
 
-  /* Дед Мороз выглядывает */
   .ded-moroz {
-    position: fixed; right: -260px; top: 40%; width: 220px; height: 260px;
+    position: fixed; right: -300px; top: 30%; width: 240px; height: 320px;
     z-index: 70; transition: right 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
   }
   .ded-moroz.show { right: 0; pointer-events: auto; }
+  .ded-body {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 160px; height: 160px;
+    background: linear-gradient(180deg, #d62828 0%, #a01818 100%);
+    border-radius: 50% 50% 30% 30%;
+    box-shadow: inset -8px -8px 16px rgba(0,0,0,0.3), 0 6px 12px rgba(0,0,0,0.4);
+    z-index: 1;
+  }
+  .ded-body::before {
+    content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 100px; background: #fff;
+    border-radius: 10px; box-shadow: 0 0 6px rgba(255,255,255,0.5);
+  }
+  .ded-body::after {
+    content: ''; position: absolute; bottom: 0; left: -10px; right: -10px;
+    height: 20px; background: #fff; border-radius: 10px;
+    box-shadow: 0 0 8px rgba(255,255,255,0.5);
+  }
   .ded-head {
-    position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
     width: 110px; height: 110px;
     background: radial-gradient(circle at 40% 35%, #ffe0d0 0%, #ffd0b8 60%, #e8b090 100%);
     border-radius: 50%;
     box-shadow: inset -4px -4px 10px rgba(0,0,0,0.15);
+    z-index: 4;
+  }
+  .ded-cheek {
+    position: absolute; top: 60px; width: 20px; height: 12px;
+    background: radial-gradient(ellipse, rgba(255,120,120,0.7) 0%, rgba(255,120,120,0) 70%);
+    border-radius: 50%; z-index: 5;
+  }
+  .ded-cheek.left { left: 14px; } .ded-cheek.right { right: 14px; }
+  .ded-brow {
+    position: absolute; top: 38px; width: 22px; height: 5px;
+    background: #fff; border-radius: 3px; z-index: 5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .ded-brow.left { left: 20px; transform: rotate(-8deg); }
+  .ded-brow.right { right: 20px; transform: rotate(8deg); }
+  .ded-eye {
+    position: absolute; top: 50px; width: 9px; height: 9px;
+    background: #222; border-radius: 50%; z-index: 5;
+    box-shadow: inset 0 0 2px #000;
+  }
+  .ded-eye.left { left: 28px; } .ded-eye.right { right: 28px; }
+  .ded-eye::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 3px; height: 3px; background: #fff; border-radius: 50%;
+  }
+  .ded-nose {
+    position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 16px;
+    background: radial-gradient(circle at 40% 35%, #ff6b6b 0%, #c0392b 100%);
+    border-radius: 50%; z-index: 5;
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3);
+  }
+  .ded-mustache {
+    position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
+    width: 70px; height: 20px; z-index: 5;
+  }
+  .ded-mustache::before, .ded-mustache::after {
+    content: ''; position: absolute; top: 0;
+    width: 35px; height: 18px;
+    background: radial-gradient(ellipse at 50% 30%, #fff 0%, #e8e8e8 70%, #c8c8c8 100%);
+    border-radius: 50%;
+  }
+  .ded-mustache::before { left: 0; transform: rotate(15deg); }
+  .ded-mustache::after { right: 0; transform: rotate(-15deg); }
+  .ded-mouth {
+    position: absolute; top: 90px; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 10px; border-bottom: 3px solid #c0392b;
+    border-radius: 0 0 50% 50%; z-index: 6;
   }
   .ded-beard {
-    position: absolute; top: 70px; left: 50%; transform: translateX(-50%);
-    width: 130px; height: 130px;
-    background: radial-gradient(ellipse at 50% 20%, #ffffff 0%, #f0f0f0 60%, #d8d8d8 100%);
+    position: absolute; top: 95px; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 140px;
+    background: radial-gradient(ellipse at 50% 15%, #ffffff 0%, #f0f0f0 60%, #d0d0d0 100%);
     border-radius: 0 0 50% 50%;
-    box-shadow: inset -4px -4px 10px rgba(0,0,0,0.1);
-    z-index: 2;
+    box-shadow: inset -4px -4px 10px rgba(0,0,0,0.12);
+    z-index: 3;
+  }
+  .ded-beard::before {
+    content: ''; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 60px;
+    background: radial-gradient(ellipse at 50% 30%, #ffffff 0%, #e8e8e8 100%);
+    border-radius: 50%; filter: blur(1px);
   }
   .ded-hat {
-    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-    width: 130px; height: 90px;
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 80px;
     background: linear-gradient(180deg, #d62828 0%, #a01818 100%);
     border-radius: 50% 50% 0 0;
-    z-index: 3;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 6; box-shadow: 0 4px 8px rgba(0,0,0,0.3);
   }
   .ded-hat::after {
     content: ''; position: absolute; bottom: 0; left: -8px; right: -8px;
     height: 18px; background: #fff; border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
   .ded-hat-pom {
-    position: absolute; top: -8px; right: 10px; width: 24px; height: 24px;
-    background: #fff; border-radius: 50%; z-index: 4;
+    position: absolute; top: -6px; right: 8px; width: 24px; height: 24px;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #e8e8e8 60%, #c0c0c0 100%);
+    border-radius: 50%; z-index: 7;
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
   }
-  .ded-eye { position: absolute; top: 50px; width: 10px; height: 10px; background: #222; border-radius: 50%; z-index: 4; }
-  .ded-eye.left { left: 30px; } .ded-eye.right { right: 30px; }
-  .ded-nose {
-    position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
-    width: 18px; height: 14px; background: #ff8c1a; border-radius: 50%; z-index: 4;
+  .ded-staff {
+    position: absolute; bottom: 30px; left: 10px; width: 10px; height: 180px;
+    background: linear-gradient(90deg, #8B5A2B 0%, #6B4423 50%, #4a2f18 100%);
+    border-radius: 5px; z-index: 2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
-  .ded-mouth {
-    position: absolute; top: 84px; left: 50%; transform: translateX(-50%);
-    width: 34px; height: 12px; border-bottom: 3px solid #c0392b; border-radius: 0 0 50% 50%; z-index: 4;
+  .ded-staff::before {
+    content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 24px;
+    background: radial-gradient(circle at 35% 30%, #fff8d0 0%, #ffd700 60%, #e0a800 100%);
+    border-radius: 50%; box-shadow: 0 0 12px #ffd700;
+    animation: starPulse 1.5s ease-in-out infinite;
+  }
+  .ded-arm {
+    position: absolute; top: 160px; width: 40px; height: 80px;
+    background: linear-gradient(180deg, #d62828 0%, #a01818 100%);
+    border-radius: 20px; z-index: 2;
+  }
+  .ded-arm.left { left: 15px; transform: rotate(15deg); }
+  .ded-arm.right { right: 15px; transform: rotate(-15deg); }
+  .ded-glove {
+    position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 24px;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #e8e8e8 60%, #c0c0c0 100%);
+    border-radius: 50%; z-index: 3;
   }
 
-  /* ===== КАЛЕНДАРЬ ===== */
   .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 560px; margin-top: 24px; width: 100%; }
   .cal-cell {
     aspect-ratio: 1; border-radius: 10px; background: rgba(255,255,255,0.08);
@@ -411,7 +531,6 @@
   .cal-cell.opened { background: #ffd700; color: #090a0f; border-color: #ffd700; }
   .cal-wish { margin-top: 16px; min-height: 40px; text-align: center; font-size: 1.05rem; color: #ffd700; font-weight: 600; max-width: 560px; }
 
-  /* ===== ПОЛЕ ЖЕЛАНИЙ ===== */
   .wish-box { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .wish-input {
     padding: 0.8rem 1.2rem; border-radius: 30px; border: 2px solid #4ecdc4;
@@ -429,8 +548,6 @@
     border-radius: 12px; padding: 10px 14px; font-size: 0.95rem; animation: wishFly 0.6s ease;
   }
   @keyframes wishFly { from { opacity: 0; transform: translateY(30px) scale(0.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-  /* Летящая звёздочка желания */
   .flying-star {
     position: fixed; font-size: 1.5rem; pointer-events: none; z-index: 9999;
     animation: flyUp 2.5s ease-out forwards;
@@ -440,7 +557,6 @@
     100% { opacity: 0; transform: translateY(-100vh) scale(0.3) rotate(720deg); }
   }
 
-  /* ===== ПРЕДСКАЗАНИЯ ===== */
   .predict-ball {
     width: 160px; height: 160px; border-radius: 50%; margin-top: 24px;
     background: radial-gradient(circle at 35% 30%, #6b4aa8 0%, #3a1b6a 60%, #1a0a3a 100%);
@@ -460,7 +576,6 @@
   }
   .predict-text.hidden { opacity: 0; }
 
-  /* ===== СТИХИ ===== */
   .poem-box {
     margin-top: 24px; max-width: 500px; background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,215,0,0.3); border-radius: 16px; padding: 20px;
@@ -471,7 +586,6 @@
   .poem-box:hover { background: rgba(255,215,0,0.1); border-color: #ffd700; }
   .poem-title { color: #ffd700; font-weight: 700; margin-bottom: 10px; font-size: 1.1rem; }
 
-  /* ===== ТОП-5 ЖЕЛАНИЙ ===== */
   .top5-list {
     margin-top: 20px; max-width: 500px; width: 100%;
     display: flex; flex-direction: column; gap: 10px;
@@ -494,7 +608,6 @@
   .top5-item.done .top5-check { background: #4ecdc4; color: #090a0f; }
   .top5-text { font-size: 0.95rem; }
 
-  /* ===== ВИКТОРИНА ===== */
   .quiz-box {
     margin-top: 24px; max-width: 500px; width: 100%;
     background: rgba(255,255,255,0.06); border: 1px solid rgba(176,107,255,0.4);
@@ -520,7 +633,6 @@
   .quiz-next:hover { background: #b06bff; color: #090a0f; }
   .quiz-next.show { display: inline-block; }
 
-  /* ===== ИГРЫ ===== */
   .game-area {
     position: relative; width: 100%; max-width: 500px; height: 300px;
     background: rgba(0,0,0,0.3); border: 2px solid #4ecdc4; border-radius: 16px;
@@ -528,12 +640,11 @@
   }
   .game-item {
     position: absolute; font-size: 2rem; cursor: pointer;
-    transition: transform 0.2s ease; user-select: none;
+    user-select: none; pointer-events: auto; z-index: 10;
+    will-change: top;
   }
   .game-item:hover { transform: scale(1.2); }
-  .game-score {
-    margin-top: 14px; font-size: 1.1rem; color: #4ecdc4; font-weight: 700;
-  }
+  .game-score { margin-top: 14px; font-size: 1.1rem; color: #4ecdc4; font-weight: 700; }
   .game-btn {
     margin-top: 14px; padding: 0.6rem 1.4rem; border-radius: 30px;
     border: 2px solid #4ecdc4; background: transparent; color: #4ecdc4;
@@ -541,7 +652,6 @@
   }
   .game-btn:hover { background: #4ecdc4; color: #090a0f; }
 
-  /* ===== МЕНЮ НАВИГАЦИИ (якоря) ===== */
   .scroll-nav {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     z-index: 55; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
@@ -554,7 +664,6 @@
   }
   .scroll-nav a:hover { background: #ffd700; color: #090a0f; }
 
-  /* Кнопка наверх */
   .up-btn {
     position: fixed; bottom: 80px; right: 20px;
     width: 50px; height: 50px; border-radius: 50%;
@@ -568,7 +677,6 @@
   .up-btn.show { opacity: 1; pointer-events: auto; }
   .up-btn:hover { background: #ffd700; color: #090a0f; transform: scale(1.1); }
 
-  /* Ввод имени */
   .name-box {
     margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
   }
@@ -584,7 +692,6 @@
   }
   .name-btn:hover { background: #ffd700; color: #090a0f; }
 
-  /* Своё поздравление */
   .congrats-box {
     margin-top: 20px; max-width: 500px; width: 100%;
     display: flex; flex-direction: column; gap: 10px;
@@ -613,30 +720,38 @@
     display: block; font-size: 0.75rem; color: #ffd700; margin-bottom: 4px; font-weight: 700;
   }
 
-  /* ===== ПЕРСОНАЖИ (десктоп — fixed, телефон — absolute в первой секции) ===== */
+  .share-buttons {
+    margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  }
+  .share-btn {
+    padding: 0.6rem 1.2rem; border-radius: 30px; border: 2px solid #4ecdc4;
+    background: rgba(78,205,196,0.1); color: #4ecdc4; font-weight: 600;
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .share-btn:hover { background: #4ecdc4; color: #090a0f; box-shadow: 0 0 20px #4ecdc4; }
+  .share-btn.vk { border-color: #4a76a8; color: #4a76a8; background: rgba(74,118,168,0.1); }
+  .share-btn.vk:hover { background: #4a76a8; color: #fff; box-shadow: 0 0 20px #4a76a8; }
+
+  /* ===== ПЕРСОНАЖИ ===== */
   .panda-wrapper {
     position: fixed; bottom: 15px; right: 15px; z-index: 40;
     display: flex; flex-direction: column; align-items: center;
-    cursor: pointer; user-select: none;
-    transition: transform 0.5s ease;
+    cursor: pointer; user-select: none; transition: transform 0.5s ease;
   }
   .parrot-wrapper {
     position: fixed; bottom: 30px; left: 20px; z-index: 40;
     display: flex; flex-direction: column; align-items: center;
-    cursor: pointer; user-select: none;
-    transition: transform 0.5s ease;
+    cursor: pointer; user-select: none; transition: transform 0.5s ease;
   }
   .cat-wrapper {
     position: fixed; bottom: 20px; left: 230px; z-index: 40;
     display: flex; flex-direction: column; align-items: center;
-    cursor: pointer; user-select: none;
-    transition: transform 0.5s ease;
+    cursor: pointer; user-select: none; transition: transform 0.5s ease;
   }
   .panda-wrapper.hide-on-scroll,
   .parrot-wrapper.hide-on-scroll,
-  .cat-wrapper.hide-on-scroll {
-    transform: translateY(120vh);
-  }
+  .cat-wrapper.hide-on-scroll { transform: translateY(120vh); }
+
   .speech-bubble {
     background: #fff; color: #222; padding: 12px 18px; border-radius: 22px;
     font-size: 1rem; font-weight: 600; max-width: 300px; text-align: center;
@@ -672,8 +787,7 @@
   .panda-ear {
     position: absolute; top: -12px; width: 50px; height: 50px;
     background: radial-gradient(circle at 35% 30%, #3a3a3a 0%, #1a1a1a 70%, #000 100%);
-    border-radius: 50%;
-    box-shadow: inset -4px -4px 8px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4);
+    border-radius: 50%; box-shadow: inset -4px -4px 8px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4);
   }
   .panda-ear.left { left: 4px; } .panda-ear.right { right: 4px; }
   .panda-eye-patch {
@@ -691,15 +805,13 @@
   .panda-eye.left { left: 42px; } .panda-eye.right { right: 42px; }
   .panda-eye::after {
     content: ''; position: absolute; top: 4px; left: 4px; width: 9px; height: 9px;
-    background: radial-gradient(circle at 30% 30%, #4a4a4a 0%, #111 70%, #000 100%);
-    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #4a4a4a 0%, #111 70%, #000 100%); border-radius: 50%;
   }
   .panda-nose {
     position: absolute; top: 90px; left: 50%; transform: translateX(-50%);
     width: 24px; height: 18px;
     background: radial-gradient(ellipse at 40% 30%, #3a3a3a 0%, #111 70%, #000 100%);
-    border-radius: 50%;
-    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.3);
+    border-radius: 50%; box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.3);
   }
   .panda-mouth {
     position: absolute; top: 108px; left: 50%; transform: translateX(-50%);
@@ -984,22 +1096,10 @@
     border-style: solid; border-color: #fff transparent transparent;
   }
 
-  /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
   @media (max-width: 600px) {
-    /* ПЕРСОНАЖИ — НЕ fixed, а абсолютно в первой секции */
-    .panda-wrapper {
-      position: absolute; bottom: 8px; right: 8px;
-      top: auto; left: auto;
-    }
-    .parrot-wrapper {
-      position: absolute; bottom: 8px; left: 8px;
-      top: auto; right: auto;
-    }
-    .cat-wrapper {
-      position: absolute; top: 95px; left: 12px;
-      bottom: auto; right: auto;
-    }
-
+    .panda-wrapper { position: absolute; bottom: 8px; right: 8px; top: auto; left: auto; }
+    .parrot-wrapper { position: absolute; bottom: 8px; left: 8px; top: auto; right: auto; }
+    .cat-wrapper { position: absolute; top: 95px; left: 12px; bottom: auto; right: auto; }
     .panda { width: 130px; height: 145px; }
     .panda-head { width: 106px; height: 94px; }
     .panda-body { width: 94px; height: 72px; }
@@ -1024,7 +1124,6 @@
     .santa-hat-brim { width: 56px; height: 10px; }
     .santa-hat-pom { width: 11px; height: 11px; }
     .speech-bubble { max-width: 140px; font-size: 0.65rem; padding: 6px 10px; margin-bottom: 8px; }
-
     .parrot-scene { width: 120px; height: 150px; }
     .parrot { width: 58px; height: 84px; margin-bottom: 16px; }
     .parrot-body { width: 40px; height: 52px; }
@@ -1048,7 +1147,6 @@
     .rowan-stem { height: 42px; width: 3px; }
     .rowan-berry { width: 7px; height: 7px; }
     .parrot-speech { max-width: 130px; font-size: 0.6rem; padding: 6px 9px; }
-
     .cat { width: 62px; height: 55px; }
     .cat-body { width: 56px; height: 34px; }
     .cat-head { width: 39px; height: 35px; bottom: 24px; }
@@ -1067,17 +1165,24 @@
     .cat-whisker.right2 { right: 2px; bottom: 6px; transform: rotate(-8deg); }
     .cat-tail { width: 9px; height: 26px; right: -14px; bottom: 2px; transform-origin: bottom right; }
     .cat-speech { max-width: 120px; font-size: 0.6rem; padding: 6px 9px; margin-bottom: 4px; }
-
-    .moon { width: 56px; height: 56px; top: 24px; right: 24px; }
+        .moon { width: 56px; height: 56px; top: 130px; right: 24px; }
     .santa { width: 170px; height: 46px; }
-    .click-counter { top: 50px; left: 10px; font-size: 0.75rem; padding: 4px 10px; }
-    .music-btn { top: 50px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
-    .nav-menu { top: 50px; font-size: 0.65rem; max-width: 55%; padding: 3px 6px; }
-    .nav-menu a { font-size: 0.65rem; padding: 3px 6px; }
+    .nav-menu {
+      top: 0; left: 0; right: 0; transform: none;
+      border-radius: 0; padding: 6px 8px;
+      background: rgba(0,0,0,0.75);
+      border-bottom: 1px solid rgba(255,215,0,0.3);
+      border-top: none; border-left: none; border-right: none;
+      max-width: 100%; width: 100%;
+      z-index: 70;
+    }
+    .nav-menu a { font-size: 0.68rem; padding: 4px 7px; }
+    .garland { top: 40px; }
+    .click-counter { top: 85px; left: 10px; font-size: 0.75rem; padding: 4px 10px; }
+    .music-btn { top: 85px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
     .scroll-nav { bottom: 12px; font-size: 0.65rem; padding: 4px 8px; }
     .scroll-nav a { font-size: 0.65rem; padding: 3px 6px; }
     .up-btn { bottom: 70px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
-
     .calendar { grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-cell { font-size: 0.7rem; }
     .family-btn { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
@@ -1097,27 +1202,44 @@
     .gift-ribbon-h { width: 48px; height: 8px; bottom: 16px; }
     .gift-bow { width: 18px; height: 13px; }
     .gift-bow::before, .gift-bow::after { width: 10px; height: 11px; }
-    .snegurochka { width: 100px; height: 150px; }
-    .sneg-head { width: 56px; height: 56px; }
-    .sneg-hat { width: 60px; height: 32px; top: -12px; }
-    .sneg-eye { top: 22px; width: 6px; height: 6px; }
-    .sneg-eye.left { left: 14px; }
-    .sneg-eye.right { right: 14px; }
-    .sneg-mouth { top: 38px; width: 18px; }
-    .sneg-body { width: 72px; height: 96px; }
-    .sneg-body::before { width: 48px; height: 13px; }
-    .sneg-arm { width: 24px; height: 11px; bottom: 56px; }
-    .sneg-arm.left { left: -14px; }
-    .sneg-arm.right { right: -14px; }
-    .ded-moroz { width: 180px; height: 220px; }
-    .ded-head { width: 88px; height: 88px; }
-    .ded-beard { width: 104px; height: 104px; top: 56px; }
-    .ded-hat { width: 104px; height: 72px; }
-    .ded-eye { top: 40px; width: 8px; height: 8px; }
-    .ded-eye.left { left: 24px; }
-    .ded-eye.right { right: 24px; }
-    .ded-nose { top: 50px; width: 14px; height: 11px; }
-    .ded-mouth { top: 68px; width: 28px; }
+    .snegurochka { width: 110px; height: 170px; }
+    .sneg-head { width: 60px; height: 60px; }
+    .sneg-kokoshnik { width: 68px; height: 38px; top: -14px; }
+    .sneg-eye { top: 24px; width: 7px; height: 7px; }
+    .sneg-eye.left { left: 15px; }
+    .sneg-eye.right { right: 15px; }
+    .sneg-mouth { top: 40px; width: 18px; }
+    .sneg-body { width: 76px; height: 104px; }
+    .sneg-body::before { width: 54px; height: 15px; }
+    .sneg-arm { width: 26px; height: 12px; bottom: 60px; }
+    .sneg-arm.left { left: -15px; }
+    .sneg-arm.right { right: -15px; }
+    .sneg-bow { width: 18px; height: 12px; top: 6px; right: 10px; }
+    .sneg-bow::before, .sneg-bow::after { width: 10px; height: 11px; }
+    .ded-moroz { width: 190px; height: 250px; }
+    .ded-body { width: 120px; height: 120px; }
+    .ded-head { width: 84px; height: 84px; top: 45px; }
+    .ded-beard { width: 100px; height: 110px; top: 72px; }
+    .ded-hat { width: 100px; height: 62px; }
+    .ded-eye { top: 40px; width: 7px; height: 7px; }
+    .ded-eye.left { left: 22px; }
+    .ded-eye.right { right: 22px; }
+    .ded-nose { top: 50px; width: 14px; height: 12px; }
+    .ded-mouth { top: 68px; width: 24px; }
+    .ded-brow { top: 30px; width: 17px; height: 4px; }
+    .ded-brow.left { left: 16px; }
+    .ded-brow.right { right: 16px; }
+    .ded-mustache { width: 54px; height: 16px; top: 58px; }
+    .ded-mustache::before, .ded-mustache::after { width: 27px; height: 14px; }
+    .ded-staff { height: 140px; width: 8px; bottom: 20px; }
+    .ded-arm { width: 30px; height: 60px; top: 125px; }
+    .ded-glove { width: 18px; height: 18px; }
+
+    /* ПЕРСОНАЖИ — В ПОТОКЕ, ПОД КНОПКАМИ ПОЗДРАВЛЕНИЙ */
+    .panda-wrapper { position: relative; bottom: auto; right: auto; top: auto; left: auto; margin: 10px 0; }
+    .parrot-wrapper { position: relative; bottom: auto; left: auto; top: auto; right: auto; margin: 10px 0; }
+    .cat-wrapper { position: relative; top: auto; left: auto; bottom: auto; right: auto; margin: 10px 0; }
+    .panda-wrapper, .parrot-wrapper, .cat-wrapper { transform: none !important; }
   }
 </style>
 </head>
@@ -1245,22 +1367,7 @@
         <button class="family-btn" onclick="girlCongrats('паша')">🦜 Попугаю Паше</button>
       </div>
 
-      <button class="btn" onclick="launchConfetti()">Нажми для салюта 🎆</button>
-      <button class="snow-btn" onclick="heavySnow()">❄️ Снегопад!</button>
-      <button class="snow-btn" onclick="randomSurprise()">🎁 Сюрприз!</button>
-
-      <div class="name-box">
-        <input class="name-input" id="nameInput" placeholder="Как тебя зовут?" maxlength="30">
-        <button class="name-btn" onclick="setName()">Запомнить</button>
-      </div>
-
-      <div class="share-buttons">
-        <button class="share-btn" onclick="shareTG()">Поделиться в Telegram</button>
-        <button class="share-btn vk" onclick="shareVK()">Поделиться в ВК</button>
-      </div>
-
-      <!-- ПЕРСОНАЖИ (на десктопе fixed, на телефоне — внутри этой секции) -->
-      <div class="panda-wrapper" onclick="pandaTalk()">
+   <div class="panda-wrapper" onclick="pandaTalk()">
         <div class="speech-bubble" id="bubble">Нажми на меня! 🐼</div>
         <div class="panda" id="pandaEl">
           <div class="santa-hat">
@@ -1338,7 +1445,23 @@
           </div>
         </div>
       </div>
-    </section>
+        
+
+      <button class="btn" onclick="launchConfetti()">Нажми для салюта 🎆</button>
+      <button class="snow-btn" onclick="heavySnow()">❄️ Снегопад!</button>
+      <button class="snow-btn" onclick="randomSurprise()">🎁 Сюрприз!</button>
+
+      <div class="name-box">
+        <input class="name-input" id="nameInput" placeholder="Как тебя зовут?" maxlength="30">
+        <button class="name-btn" onclick="setName()">Запомнить</button>
+      </div>
+
+      <div class="share-buttons">
+        <button class="share-btn" onclick="shareTG()">Поделиться в Telegram</button>
+        <button class="share-btn vk" onclick="shareVK()">Поделиться в ВК</button>
+      </div>
+
+
 
     <!-- СЕКЦИЯ 2: СНЕГОВИК -->
     <section id="sec-snowman">
@@ -1365,18 +1488,23 @@
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#4ecdc4;">❄️ Снегурочка</h2>
       <p class="subtitle">Снегурочка предлагает позвать Дедушку Мороза!</p>
       <div class="snegurochka-block">
-        <div class="snegurochka" onclick="snegurochkaTalk()">
+         <div class="snegurochka" onclick="snegurochkaTalk()">
+          <div class="sneg-bow"></div>
+          <div class="sneg-body">
+            <div class="sneg-pattern">❄</div>
+          </div>
+          <div class="sneg-arm left"><div class="sneg-mitten"></div></div>
+          <div class="sneg-arm right"><div class="sneg-mitten"></div></div>
           <div class="sneg-head">
+            <div class="sneg-lash left"></div>
+            <div class="sneg-lash right"></div>
             <div class="sneg-eye left"></div>
             <div class="sneg-eye right"></div>
             <div class="sneg-blush left"></div>
             <div class="sneg-blush right"></div>
             <div class="sneg-mouth"></div>
           </div>
-          <div class="sneg-hat"></div>
-          <div class="sneg-body"></div>
-          <div class="sneg-arm left"></div>
-          <div class="sneg-arm right"></div>
+          <div class="sneg-kokoshnik"></div>
         </div>
         <button class="call-santa-btn" onclick="callDedMoroz()">🎅 Позови Дедушку Мороза!</button>
       </div>
@@ -1385,7 +1513,7 @@
     <!-- СЕКЦИЯ 4: КАЛЕНДАРЬ -->
     <section id="sec-calendar">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">📅 Календарь пожеланий</h2>
-      <p class="subtitle">Нажимай на окошки — открывай пожелания! (Сегодняшнее откроется само)</p>
+      <p class="subtitle">Нажимай на окошки — открывай пожелания!</p>
       <div class="calendar" id="calendar"></div>
       <div class="cal-wish" id="calWish"></div>
     </section>
@@ -1401,7 +1529,7 @@
       <div class="wish-list" id="wishList"></div>
     </section>
 
-    <!-- СЕКЦИЯ 6: ШАР С ПРЕДСКАЗАНИЯМИ -->
+    <!-- СЕКЦИЯ 6: ШАР ПРЕДСКАЗАНИЙ -->
     <section id="sec-predict">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#b06bff;">🔮 Шар предсказаний</h2>
       <p class="subtitle">Нажми на шар — узнай, что тебя ждёт в новом году!</p>
@@ -1420,7 +1548,7 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ 8: ТОП-5 ЖЕЛАНИЙ -->
+    <!-- СЕКЦИЯ 8: ТОП-5 -->
     <section id="sec-top5">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#4ecdc4;">✅ Топ-5 за год</h2>
       <p class="subtitle">Отметь, что уже сделал(а) в этом году!</p>
@@ -1448,7 +1576,7 @@
       <button class="game-btn" onclick="startGame()">▶️ Начать игру</button>
     </section>
 
-    <!-- СЕКЦИЯ 11: ПОЗДРАВЛЕНИЯ ДЛЯ ВСЕХ -->
+    <!-- СЕКЦИЯ 11: ПОЗДРАВЛЕНИЯ -->
     <section id="sec-congrats">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">💌 Поздравь всех с Новым годом</h2>
       <p class="subtitle">Напиши поздравление — его увидят все!</p>
@@ -1461,21 +1589,29 @@
 
   </div>
 
-  <!-- Дед Мороз, выглядывающий с края -->
+  <!-- ДЕД МОРОЗ (детализированный) -->
   <div class="ded-moroz" id="dedMoroz">
+    <div class="ded-staff"></div>
+    <div class="ded-body"></div>
+    <div class="ded-arm left"><div class="ded-glove"></div></div>
+    <div class="ded-arm right"><div class="ded-glove"></div></div>
+    <div class="ded-beard"></div>
     <div class="ded-head">
+      <div class="ded-brow left"></div>
+      <div class="ded-brow right"></div>
       <div class="ded-eye left"></div>
       <div class="ded-eye right"></div>
+      <div class="ded-cheek left"></div>
+      <div class="ded-cheek right"></div>
       <div class="ded-nose"></div>
+      <div class="ded-mustache"></div>
       <div class="ded-mouth"></div>
     </div>
-    <div class="ded-beard"></div>
     <div class="ded-hat">
       <div class="ded-hat-pom"></div>
     </div>
   </div>
 
-  <!-- Меню-якоря внизу -->
   <nav class="scroll-nav">
     <a href="#sec-main">🏠</a>
     <a href="#sec-snowman">⛄</a>
@@ -1491,7 +1627,6 @@
   </nav>
 
   <button class="up-btn" id="upBtn" onclick="scrollToTop()">↑</button>
-
 <script>
   // ===== ЗВЁЗДЫ =====
   const starsEl = document.getElementById('stars');
@@ -1614,32 +1749,9 @@
     } catch (e) {}
   }
 
-  // ===== ОЗВУЧКА =====
-  let speechQueue = [];
-  let isSpeaking = false;
+  // ===== ОЗВУЧКА ОТКЛЮЧЕНА (только callback) =====
   function say(text, pitch = 1.2, rate = 1, onEnd = null) {
-    if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-    const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
-    speechQueue.push({ text: cleanText, pitch, rate, onEnd });
-    if (!isSpeaking) processQueue();
-  }
-  function processQueue() {
-    if (speechQueue.length === 0) { isSpeaking = false; return; }
-    isSpeaking = true;
-    const item = speechQueue.shift();
-    const utter = new SpeechSynthesisUtterance(item.text);
-    utter.lang = 'ru-RU';
-    utter.rate = item.rate;
-    utter.pitch = item.pitch;
-    const voices = speechSynthesis.getVoices();
-    const ruVoices = voices.filter(v => v.lang.startsWith('ru'));
-    if (ruVoices.length > 0) {
-      const female = ruVoices.find(v => /female|woman|milena|alena|irina|elena|anna|мария|алёна|ирина|елена/i.test(v.name));
-      utter.voice = female || ruVoices[0];
-    }
-    utter.onend = () => { if (item.onEnd) item.onEnd(); processQueue(); };
-    utter.onerror = () => { if (item.onEnd) item.onEnd(); processQueue(); };
-    speechSynthesis.speak(utter);
+    if (onEnd) onEnd();
   }
 
   // ===== СЧЁТЧИК КЛИКОВ =====
@@ -1651,12 +1763,12 @@
     clickDing();
   }
   document.addEventListener('click', (e) => {
-    if (e.target.closest('button, .panda-wrapper, .parrot-wrapper, .cat-wrapper, .snowman, .tree, .gift, .snegurochka, .predict-ball, .poem-box, .top5-item, .quiz-answer, .game-item, .ornament, .tree-ornament')) {
+    if (e.target.closest('button, .panda-wrapper, .parrot-wrapper, .cat-wrapper, .snowman, .tree, .gift, .snegurochka, .predict-ball, .poem-box, .top5-item, .quiz-answer, .game-item, .tree-ornament')) {
       bumpClick();
     }
   });
 
-  // ===== ИМЯ ПОЛЬЗОВАТЕЛЯ =====
+  // ===== ИМЯ =====
   let userName = localStorage.getItem('userName') || '';
   function setName() {
     const input = document.getElementById('nameInput');
@@ -1667,7 +1779,6 @@
     input.value = '';
     bubble.textContent = "Привет, " + userName + "! 🎄";
     bubble.classList.add('show');
-    say("Привет, " + userName + "! С Новым Годом!", 1.5, 0.95);
     clearTimeout(bubbleTimeout);
     bubbleTimeout = setTimeout(() => bubble.classList.remove('show'), 5000);
     launchConfetti();
@@ -1676,7 +1787,6 @@
     setTimeout(() => {
       bubble.textContent = "С возвращением, " + userName + "! 🎄";
       bubble.classList.add('show');
-      say("С возвращением, " + userName + "! С Новым Годом!", 1.5, 0.95);
       clearTimeout(bubbleTimeout);
       bubbleTimeout = setTimeout(() => bubble.classList.remove('show'), 5000);
     }, 3000);
@@ -1712,7 +1822,7 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // ===== КАЛЕНДАРЬ (адвент) =====
+  // ===== КАЛЕНДАРЬ =====
   const calWishes = [
     "Счастья в новом году!", "Пусть мечты сбываются!", "Здоровья и удачи!",
     "Ярких моментов!", "Тёплых встреч!", "Волшебства каждый день!",
@@ -1728,7 +1838,6 @@
   ];
   const calendarEl = document.getElementById('calendar');
   const calWishEl = document.getElementById('calWish');
-  const today = new Date();
   for (let i = 0; i < 31; i++) {
     const cell = document.createElement('div');
     cell.className = 'cal-cell';
@@ -1741,7 +1850,7 @@
     calendarEl.appendChild(cell);
   }
 
-  // ===== ЖЕЛАНИЯ (с анимацией звёздочки) =====
+  // ===== ЖЕЛАНИЯ =====
   function addWish() {
     const input = document.getElementById('wishInput');
     const val = input.value.trim();
@@ -1753,7 +1862,6 @@
     list.appendChild(item);
     input.value = '';
     launchConfetti();
-    // Анимация: звёздочка улетает вверх
     const rect = input.getBoundingClientRect();
     const star = document.createElement('div');
     star.className = 'flying-star';
@@ -1767,7 +1875,7 @@
     if (e.key === 'Enter') addWish();
   });
 
-  // ===== ПОДАРКИ ПОД ЁЛКОЙ =====
+  // ===== ПОДАРКИ =====
   const giftWishes = {
     g1: "🎁 Подарок 1: Пусть год будет полон счастья и улыбок!",
     g2: "🎁 Подарок 2: Пусть все мечты сбудутся!",
@@ -1783,7 +1891,7 @@
     giftTimeout = setTimeout(() => el.classList.remove('show'), 3000);
   }
 
-  // ===== ЁЛКА (огни + 3D-вращение + колокольчики) =====
+  // ===== ЁЛКА =====
   let treeLit = false;
   let treeTimeout = null;
   function lightTree() {
@@ -1795,9 +1903,7 @@
     playBells();
     if (treeTimeout) clearTimeout(treeTimeout);
     if (treeLit) {
-      treeTimeout = setTimeout(() => {
-        tree.classList.remove('spin');
-      }, 3000);
+      treeTimeout = setTimeout(() => tree.classList.remove('spin'), 3000);
     }
   }
   function popOrnament(el) {
@@ -1806,14 +1912,12 @@
     launchConfetti();
     clickDing();
   }
-
-  // ===== КОЛОКОЛЬЧИКИ =====
   function playBells() {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const notes = [1318, 1568, 1760, 2093];
       let t = audioCtx.currentTime + 0.05;
-      notes.forEach((f, i) => {
+      notes.forEach((f) => {
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.type = 'sine';
@@ -1829,19 +1933,14 @@
     } catch (e) {}
   }
 
-  // ===== МУЗЫКА (Jingle Bells) =====
+  // ===== МУЗЫКА =====
   let musicOn = false;
   let musicNodes = [];
   let musicTimeout = null;
   function toggleMusic() {
     const btn = document.getElementById('musicBtn');
-    if (musicOn) {
-      stopMusic();
-      btn.textContent = '🔇';
-    } else {
-      startMusic();
-      btn.textContent = '🔊';
-    }
+    if (musicOn) { stopMusic(); btn.textContent = '🔇'; }
+    else { startMusic(); btn.textContent = '🔊'; }
   }
   function stopMusic() {
     musicOn = false;
@@ -1893,7 +1992,7 @@
     const r = Math.floor(Math.random() * 4);
     if (r === 0) launchConfetti();
     else if (r === 1) heavySnow();
-    else if (r === 2) { startMusic(); }
+    else if (r === 2) startMusic();
     else if (r === 3) { pandaTalk(); parrotTalk(); catTalk(); }
   }
 
@@ -1914,7 +2013,6 @@
     bubble.textContent = phrases[phraseIndex];
     bubble.classList.add('show');
     phraseIndex = (phraseIndex + 1) % phrases.length;
-    say(bubble.textContent, 0.8, 1);
     clearTimeout(bubbleTimeout);
     bubbleTimeout = setTimeout(() => bubble.classList.remove('show'), 4000);
     launchConfetti();
@@ -1942,14 +2040,12 @@
     clearTimeout(bubbleTimeout);
     bubbleTimeout = setTimeout(() => bubble.classList.remove('show'), 6000);
     launchConfetti();
-    say("Кира передаёт: " + text, 1.5, 0.95, () => {
-      if (who === 'паша') {
-        setTimeout(() => parrotTalk("Паша говорит: Кря! Спасибо, Кира! 🦜", true), 400);
-      }
-      if (who === 'саша') {
-        setTimeout(() => parrotTalk("Паша говорит: Кря! Саша, привет! 🦜", true), 400);
-      }
-    });
+    if (who === 'паша') {
+      setTimeout(() => parrotTalk("Паша говорит: Кря! Спасибо, Кира! 🦜"), 400);
+    }
+    if (who === 'саша') {
+      setTimeout(() => parrotTalk("Паша говорит: Кря! Саша, привет! 🦜"), 400);
+    }
     pandaEl.classList.add('dance');
     setTimeout(() => pandaEl.classList.remove('dance'), 1800);
   }
@@ -1964,12 +2060,11 @@
   const parrotBubble = document.getElementById('parrotBubble');
   let parrotTimeout = null;
   const parrotEl = document.getElementById('parrotEl');
-  function parrotTalk(customText, forceSpeak = false) {
+  function parrotTalk(customText) {
     const text = customText || parrotPhrases[parrotIndex];
     parrotBubble.textContent = text;
     parrotBubble.classList.add('show');
     if (!customText) parrotIndex = (parrotIndex + 1) % parrotPhrases.length;
-    if (forceSpeak || !customText) say(text, 2.0, 1.1);
     clearTimeout(parrotTimeout);
     parrotTimeout = setTimeout(() => parrotBubble.classList.remove('show'), 4000);
     parrotEl.classList.add('fly');
@@ -1990,36 +2085,64 @@
     catBubble.textContent = text;
     catBubble.classList.add('show');
     catIndex = (catIndex + 1) % catPhrases.length;
-    say(text, 1.7, 1.1);
     clearTimeout(catTimeout);
     catTimeout = setTimeout(() => catBubble.classList.remove('show'), 4000);
   }
 
+  // ===== СНЕГОВИК (облачко с сообщением) =====
   function snowmanTalk() {
     const phrases = [
-      "Снеговик говорит: Привет от Киры! С Новым Годом! ⛄",
-      "Снеговик говорит: Кира передаёт привет! Пусть будет снежно и весело!",
-      "Снеговик говорит: Привет от Киры! Передаю привет Деду Морозу!",
-      "Снеговик говорит: Кира поздравляет! Не забудь загадать желание!"
+      "⛄ Привет от Киры! С Новым Годом!",
+      "⛄ Кира передаёт привет! Пусть будет снежно и весело!",
+      "⛄ Привет от Киры! Передаю привет Деду Морозу!",
+      "⛄ Кира поздравляет! Не забудь загадать желание!"
     ];
     const text = phrases[Math.floor(Math.random() * phrases.length)];
-    say(text, 0.9, 1);
+    const old = document.getElementById('snowmanBubble');
+    if (old) old.remove();
+    const b = document.createElement('div');
+    b.id = 'snowmanBubble';
+    b.className = 'speech-bubble show';
+    b.textContent = text;
+    b.style.position = 'fixed';
+    b.style.left = '50%';
+    b.style.top = '50%';
+    b.style.transform = 'translate(-50%, -50%)';
+    b.style.zIndex = '9999';
+    b.style.maxWidth = '320px';
+    b.style.fontSize = '1.05rem';
+    b.style.padding = '16px 22px';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 4000);
   }
 
   // ===== СНЕГУРОЧКА И ДЕД МОРОЗ =====
   function snegurochkaTalk() {
     const phrases = [
-      "Снегурочка говорит: Привет! Позови Дедушку Мороза!",
-      "Снегурочка говорит: С Новым Годом! Нажми на кнопку — Дедушка Мороз придёт!",
-      "Снегурочка говорит: Дедушка Мороз ждёт! Позови его!"
+      "❄️ Привет! Позови Дедушку Мороза!",
+      "❄️ С Новым Годом! Нажми на кнопку — Дедушка Мороз придёт!",
+      "❄️ Дедушка Мороз ждёт! Позови его!"
     ];
     const text = phrases[Math.floor(Math.random() * phrases.length)];
-    say(text, 1.8, 1);
+    const old = document.getElementById('snegBubble');
+    if (old) old.remove();
+    const b = document.createElement('div');
+    b.id = 'snegBubble';
+    b.className = 'speech-bubble show';
+    b.textContent = text;
+    b.style.position = 'fixed';
+    b.style.left = '50%';
+    b.style.top = '50%';
+    b.style.transform = 'translate(-50%, -50%)';
+    b.style.zIndex = '9999';
+    b.style.maxWidth = '300px';
+    b.style.padding = '14px 20px';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 3500);
   }
   function callDedMoroz() {
     const ded = document.getElementById('dedMoroz');
     ded.classList.add('show');
-    say("Дедушка Мороз говорит: Здравствуйте, детишки! С Новым Годом!", 0.5, 0.9);
     launchConfetti();
     setTimeout(() => ded.classList.remove('show'), 6000);
   }
@@ -2062,7 +2185,7 @@
   }
   nextPoem();
 
-  // ===== ТОП-5 ЖЕЛАНИЙ =====
+  // ===== ТОП-5 =====
   const top5 = [
     "Отдохнул(а) с семьёй",
     "Купил(а) что-то дорогое",
@@ -2071,7 +2194,7 @@
     "Добился(лась) цели"
   ];
   const top5List = document.getElementById('top5List');
-  top5.forEach((item, i) => {
+  top5.forEach((item) => {
     const el = document.createElement('div');
     el.className = 'top5-item';
     el.innerHTML = '<div class="top5-check">✓</div><div class="top5-text">' + item + '</div>';
@@ -2102,10 +2225,8 @@
       btn.className = 'quiz-answer';
       btn.textContent = ans;
       btn.onclick = () => {
-        if (i === q.correct) {
-          btn.classList.add('correct');
-          quizScore++;
-        } else {
+        if (i === q.correct) { btn.classList.add('correct'); quizScore++; }
+        else {
           btn.classList.add('wrong');
           answersEl.children[q.correct].classList.add('correct');
         }
@@ -2129,54 +2250,92 @@
   }
   renderQuiz();
 
-  // ===== ИГРА «СОБЕРИ ПОДАРКИ» =====
+   // ===== ИГРА =====
   let gameActive = false;
   let gameScore = 0;
-  let gameItems = [];
   let gameInterval = null;
+  let gameAnimFrame = null;
+  let gameItems = [];
+
   function startGame() {
+    if (gameInterval) clearInterval(gameInterval);
+    if (gameAnimFrame) cancelAnimationFrame(gameAnimFrame);
     gameActive = true;
     gameScore = 0;
     document.getElementById('gameScore').textContent = 'Очки: 0';
     const area = document.getElementById('gameArea');
     area.innerHTML = '';
     gameItems = [];
-    gameInterval = setInterval(spawnGift, 700);
+
+    gameInterval = setInterval(spawnGift, 900);
+    let last = performance.now();
+    function animate(now) {
+      if (!gameActive) return;
+      const dt = (now - last) / 1000;
+      last = now;
+      const areaRect = area.getBoundingClientRect();
+      gameItems.forEach(item => {
+        if (!item.el.parentNode) return;
+        item.y += item.speed * dt;
+        item.el.style.top = item.y + 'px';
+        if (item.y > areaRect.height + 20) {
+          item.el.remove();
+        }
+      });
+      gameAnimFrame = requestAnimationFrame(animate);
+    }
+    gameAnimFrame = requestAnimationFrame(animate);
+
     setTimeout(() => {
       gameActive = false;
       clearInterval(gameInterval);
+      gameItems.forEach(i => i.el.remove());
+      gameItems = [];
     }, 15000);
   }
+
   function spawnGift() {
     if (!gameActive) return;
     const area = document.getElementById('gameArea');
-    const item = document.createElement('div');
-    item.className = 'game-item';
-    item.textContent = ['🎁','🎄','⭐','🔔'][Math.floor(Math.random() * 4)];
     const rect = area.getBoundingClientRect();
-    item.style.left = Math.random() * (rect.width - 40) + 'px';
-    item.style.top = '-40px';
-    item.style.transition = 'top 2s linear';
-    item.onclick = () => {
+    const el = document.createElement('div');
+    el.className = 'game-item';
+    el.textContent = ['🎁','🎄','⭐','🔔'][Math.floor(Math.random() * 4)];
+    const x = Math.random() * (rect.width - 50);
+    el.style.left = x + 'px';
+    el.style.top = '-40px';
+    el.style.position = 'absolute';
+
+    const onCatch = (e) => {
+      e.stopPropagation();
       if (!gameActive) return;
       gameScore++;
       document.getElementById('gameScore').textContent = 'Очки: ' + gameScore;
-      item.remove();
+      el.remove();
       clickDing();
+      launchConfetti();
     };
-    area.appendChild(item);
-    requestAnimationFrame(() => {
-      item.style.top = rect.height + 'px';
+    el.addEventListener('click', onCatch);
+    el.addEventListener('touchstart', onCatch, { passive: true });
+
+    area.appendChild(el);
+    gameItems.push({
+      el,
+      x,
+      y: -40,
+      speed: 120 + Math.random() * 80
     });
-    setTimeout(() => item.remove(), 2200);
+
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 6000);
   }
+
 
   // ===== ПОЗДРАВЛЕНИЯ ДЛЯ ВСЕХ =====
   const congratsList = document.getElementById('congratsList');
   function loadCongrats() {
     const saved = JSON.parse(localStorage.getItem('congrats') || '[]');
     congratsList.innerHTML = '';
-    saved.forEach((c, i) => {
+    saved.forEach((c) => {
       const el = document.createElement('div');
       el.className = 'congrats-item';
       el.innerHTML = '<span class="congrats-author">' + (c.author || 'Аноним') + '</span>' + c.text;
@@ -2201,20 +2360,29 @@
   function shareTG() {
     const url = encodeURIComponent(window.location.href);
     const text = encodeURIComponent("С Новым Годом! 🎄 Загляни на мою страницу!");
-    window.open(`https://t.me/share/url?url=${url}&text=${text}`, '_blank');
+    if (navigator.share) {
+      navigator.share({ title: 'С Новым Годом!', text: 'С Новым Годом! 🎄', url: window.location.href })
+        .catch(() => window.open(`https://t.me/share/url?url=${url}&text=${text}`, '_blank'));
+    } else {
+      window.open(`https://t.me/share/url?url=${url}&text=${text}`, '_blank');
+    }
   }
   function shareVK() {
     const url = encodeURIComponent(window.location.href);
     const title = encodeURIComponent("С Новым Годом!");
-    window.open(`https://vk.com/share.php?url=${url}&title=${title}`, '_blank');
+    if (navigator.share) {
+      navigator.share({ title: 'С Новым Годом!', text: 'С Новым Годом! 🎄', url: window.location.href })
+        .catch(() => window.open(`https://vk.com/share.php?url=${url}&title=${title}`, '_blank'));
+    } else {
+      window.open(`https://vk.com/share.php?url=${url}&title=${title}`, '_blank');
+    }
   }
 
-  // ===== КНОПКА НАВЕРХ + ПЕРСОНАЖИ УЕЗЖАЮТ ПРИ СКРОЛЛЕ =====
+  // ===== СКРОЛЛ / КНОПКА НАВЕРХ / ПЕРСОНАЖИ =====
   window.addEventListener('scroll', () => {
     const btn = document.getElementById('upBtn');
     if (window.scrollY > 400) btn.classList.add('show');
     else btn.classList.remove('show');
-    // На десктопе — персонажи уезжают при скролле
     const wrappers = document.querySelectorAll('.panda-wrapper, .parrot-wrapper, .cat-wrapper');
     if (window.scrollY > window.innerHeight * 0.8) {
       wrappers.forEach(w => w.classList.add('hide-on-scroll'));
@@ -2249,7 +2417,6 @@
     }
   });
 
-  // ===== ПРИВЕТСТВИЕ ЧЕРЕЗ 2 СЕКУНДЫ =====
   setTimeout(pandaTalk, 2000);
 </script>
 </body>
