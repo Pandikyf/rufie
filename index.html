@@ -61,7 +61,7 @@
   .santa-svg { width: 100%; height: 100%; }
 
   .garland {
-    position: fixed; top: 0; left: 0; right: 0; height: 40px;
+    position: fixed; top: 60px; left: 0; right: 0; height: 40px;
     z-index: 50; pointer-events: none;
     display: flex; justify-content: space-around; align-items: flex-start;
   }
@@ -80,7 +80,7 @@
   .garland.dancing .bulb { animation: blink 0.35s ease-in-out infinite; }
 
   .music-btn {
-    position: fixed; top: 55px; right: 15px; z-index: 60;
+    position: fixed; top: 115px; right: 15px; z-index: 60;
     width: 44px; height: 44px; border-radius: 50%;
     background: rgba(0,0,0,0.5); border: 1px solid #ffd700;
     color: #ffd700; font-size: 1.2rem; cursor: pointer;
@@ -90,19 +90,19 @@
   .music-btn:hover { background: #ffd700; color: #090a0f; }
 
   .nav-menu {
-    position: fixed; top: 55px; left: 50%; transform: translateX(-50%);
-    z-index: 60; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-    background: rgba(0,0,0,0.5); border-radius: 30px; padding: 4px 10px;
-    backdrop-filter: blur(4px); border: 1px solid rgba(255,215,0,0.3);
+    position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+    z-index: 65; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+    background: rgba(0,0,0,0.7); border-radius: 0 0 20px 20px; padding: 6px 14px;
+    backdrop-filter: blur(4px); border: 1px solid rgba(255,215,0,0.3); border-top: none;
   }
   .nav-menu a {
-    color: #ffd700; text-decoration: none; font-size: 0.75rem;
+    color: #ffd700; text-decoration: none; font-size: 0.78rem;
     padding: 4px 8px; border-radius: 20px; transition: all 0.3s ease;
   }
   .nav-menu a:hover { background: #ffd700; color: #090a0f; }
 
   .click-counter {
-    position: fixed; top: 55px; left: 15px; z-index: 60;
+    position: fixed; top: 115px; left: 15px; z-index: 60;
     background: rgba(0,0,0,0.5); border: 1px solid #ffd700;
     border-radius: 30px; padding: 6px 14px;
     font-size: 0.9rem; font-weight: 600; color: #ffd700;
@@ -111,7 +111,7 @@
 
   .content { position: relative; z-index: 5; }
   section {
-    min-height: 100vh; padding: 90px 20px 60px;
+    min-height: 100vh; padding: 130px 20px 60px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative;
   }
@@ -282,7 +282,7 @@
     cursor: pointer; transition: transform 0.3s ease;
   }
   .snegurochka:hover { transform: scale(1.05); }
-   .sneg-bow {
+  .sneg-bow {
     position: absolute; top: 8px; right: 14px; width: 24px; height: 16px; z-index: 6;
   }
   .sneg-bow::before, .sneg-bow::after {
@@ -314,20 +314,22 @@
     z-index: 4;
   }
   .sneg-eye {
-    position: absolute; top: 32px; width: 9px; height: 9px;
-    background: #222; border-radius: 50%; z-index: 5;
+    position: absolute; top: 30px; width: 11px; height: 13px;
+    background: radial-gradient(ellipse at 40% 35%, #4a7ab8 0%, #1a3a6a 70%, #0a1a3a 100%);
+    border-radius: 50%; z-index: 5;
+    box-shadow: inset -1px -1px 2px rgba(0,0,0,0.4);
   }
-  .sneg-eye.left { left: 20px; } .sneg-eye.right { right: 20px; }
+  .sneg-eye.left { left: 17px; } .sneg-eye.right { right: 17px; }
   .sneg-eye::after {
     content: ''; position: absolute; top: 2px; left: 2px;
-    width: 3px; height: 3px; background: #fff; border-radius: 50%;
+    width: 4px; height: 4px; background: #fff; border-radius: 50%;
   }
   .sneg-lash {
-    position: absolute; top: 27px; width: 12px; height: 3px;
-    background: #222; border-radius: 2px; z-index: 5;
+    position: absolute; top: 24px; width: 13px; height: 2px;
+    background: #1a3a6a; border-radius: 2px; z-index: 6;
   }
-  .sneg-lash.left { left: 17px; transform: rotate(-8deg); }
-  .sneg-lash.right { right: 17px; transform: rotate(8deg); }
+  .sneg-lash.left { left: 15px; transform: rotate(-10deg); }
+  .sneg-lash.right { right: 15px; transform: rotate(10deg); }
   .sneg-mouth {
     position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
     width: 24px; height: 10px; border-bottom: 2px solid #c0392b;
@@ -381,7 +383,6 @@
     font-weight: 700; cursor: pointer; transition: all 0.3s ease;
   }
   .call-santa-btn:hover { background: #d62828; color: #fff; box-shadow: 0 0 20px #d62828; }
-
   .ded-moroz {
     position: fixed; right: -300px; top: 30%; width: 240px; height: 320px;
     z-index: 70; transition: right 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -652,18 +653,6 @@
   }
   .game-btn:hover { background: #4ecdc4; color: #090a0f; }
 
-  .scroll-nav {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    z-index: 55; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-    background: rgba(0,0,0,0.6); border-radius: 30px; padding: 6px 12px;
-    backdrop-filter: blur(4px); border: 1px solid rgba(255,215,0,0.3);
-  }
-  .scroll-nav a {
-    color: #ffd700; text-decoration: none; font-size: 0.7rem;
-    padding: 4px 8px; border-radius: 20px; transition: all 0.3s ease;
-  }
-  .scroll-nav a:hover { background: #ffd700; color: #090a0f; }
-
   .up-btn {
     position: fixed; bottom: 80px; right: 20px;
     width: 50px; height: 50px; border-radius: 50%;
@@ -732,25 +721,35 @@
   .share-btn.vk { border-color: #4a76a8; color: #4a76a8; background: rgba(74,118,168,0.1); }
   .share-btn.vk:hover { background: #4a76a8; color: #fff; box-shadow: 0 0 20px #4a76a8; }
 
-  /* ===== ПЕРСОНАЖИ ===== */
+  /* ПЕРСОНАЖИ */
+  .pets-row {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 10px; margin-top: 10px; flex-wrap: nowrap;
+  }
   .panda-wrapper {
     position: fixed; bottom: 15px; right: 15px; z-index: 40;
     display: flex; flex-direction: column; align-items: center;
-    cursor: pointer; user-select: none; transition: transform 0.5s ease;
+    cursor: pointer; user-select: none; transition: all 0.6s ease;
   }
   .parrot-wrapper {
-    position: fixed; bottom: 30px; left: 20px; z-index: 40;
+    position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); z-index: 40;
     display: flex; flex-direction: column; align-items: center;
-    cursor: pointer; user-select: none; transition: transform 0.5s ease;
+    cursor: pointer; user-select: none; transition: all 0.6s ease;
   }
   .cat-wrapper {
-    position: fixed; bottom: 20px; left: 230px; z-index: 40;
+    position: fixed; bottom: 20px; left: 15px; z-index: 40;
     display: flex; flex-direction: column; align-items: center;
-    cursor: pointer; user-select: none; transition: transform 0.5s ease;
+    cursor: pointer; user-select: none; transition: all 0.6s ease;
   }
-  .panda-wrapper.hide-on-scroll,
-  .parrot-wrapper.hide-on-scroll,
-  .cat-wrapper.hide-on-scroll { transform: translateY(120vh); }
+  .parrot-wrapper.on-scroll {
+    bottom: auto; top: 90px; left: 15px; transform: none; z-index: 55;
+  }
+  .cat-wrapper.on-scroll {
+    bottom: auto; top: 60px; left: 15px; transform: none; z-index: 55;
+  }
+  .panda-wrapper.on-scroll {
+    bottom: auto; top: 90px; right: 15px; transform: none; z-index: 55;
+  }
 
   .speech-bubble {
     background: #fff; color: #222; padding: 12px 18px; border-radius: 22px;
@@ -1097,76 +1096,84 @@
   }
 
   @media (max-width: 600px) {
-    .panda-wrapper { position: absolute; bottom: 8px; right: 8px; top: auto; left: auto; }
-    .parrot-wrapper { position: absolute; bottom: 8px; left: 8px; top: auto; right: auto; }
-    .cat-wrapper { position: absolute; top: 95px; left: 12px; bottom: auto; right: auto; }
-    .panda { width: 130px; height: 145px; }
-    .panda-head { width: 106px; height: 94px; }
-    .panda-body { width: 94px; height: 72px; }
-    .panda-ear { width: 34px; height: 34px; top: -8px; }
-    .panda-eye-patch { width: 31px; height: 36px; top: 27px; }
-    .panda-eye-patch.left { left: 18px; }
-    .panda-eye-patch.right { right: 18px; }
-    .panda-eye { width: 12px; height: 12px; top: 39px; }
-    .panda-eye.left { left: 27px; }
-    .panda-eye.right { right: 27px; }
-    .panda-nose { width: 16px; height: 12px; top: 58px; }
-    .panda-mouth { top: 70px; width: 24px; height: 12px; }
-    .panda-blush { top: 60px; width: 16px; height: 10px; }
-    .panda-blush.left { left: 14px; }
-    .panda-blush.right { right: 14px; }
-    .panda-paw { width: 28px; height: 20px; }
-    .panda-wave { top: 46px; right: -10px; width: 28px; height: 28px; }
-    .panda-body::before { width: 32px; height: 26px; top: 5px; left: 4px; }
-    .panda-body::after { width: 32px; height: 26px; top: 5px; right: 4px; }
-    .santa-hat { width: 58px; height: 40px; top: -18px; }
-    .santa-hat-body { border-left-width: 26px; border-right-width: 26px; border-bottom-width: 36px; }
-    .santa-hat-brim { width: 56px; height: 10px; }
-    .santa-hat-pom { width: 11px; height: 11px; }
-    .speech-bubble { max-width: 140px; font-size: 0.65rem; padding: 6px 10px; margin-bottom: 8px; }
-    .parrot-scene { width: 120px; height: 150px; }
-    .parrot { width: 58px; height: 84px; margin-bottom: 16px; }
-    .parrot-body { width: 40px; height: 52px; }
-    .parrot-body::after { width: 27px; height: 34px; top: 12px; }
-    .parrot-head { width: 36px; height: 36px; }
-    .parrot-eye { width: 9px; height: 9px; top: 12px; }
-    .parrot-eye.left { left: 8px; }
-    .parrot-eye.right { right: 8px; }
-    .parrot-beak { top: 19px; border-left-width: 6px; border-right-width: 6px; border-top-width: 11px; }
-    .parrot-beak::after { top: -10px; left: -3px; border-left-width: 3px; border-right-width: 3px; border-top-width: 7px; }
-    .parrot-crest { width: 12px; height: 15px; top: -7px; }
-    .parrot-wing { width: 16px; height: 28px; top: 34px; }
-    .parrot-tail { height: 22px; bottom: -15px; width: 7px; }
-    .parrot-feet { width: 24px; height: 8px; bottom: 4px; }
-    .parrot-feet::before, .parrot-feet::after { width: 10px; height: 8px; }
-    .parrot-scarf { bottom: 20px; width: 42px; height: 10px; }
-    .parrot-scarf::after { width: 7px; height: 18px; top: 4px; right: -6px; }
-    .branch { width: 140px; height: 10px; bottom: 14px; left: -6px; }
-    .branch-snow { width: 134px; height: 7px; bottom: 20px; }
-    .rowan { width: 42px; height: 50px; bottom: 28px; right: -6px; }
-    .rowan-stem { height: 42px; width: 3px; }
-    .rowan-berry { width: 7px; height: 7px; }
-    .parrot-speech { max-width: 130px; font-size: 0.6rem; padding: 6px 9px; }
-    .cat { width: 62px; height: 55px; }
-    .cat-body { width: 56px; height: 34px; }
-    .cat-head { width: 39px; height: 35px; bottom: 24px; }
-    .cat-ear { bottom: 52px; border-left-width: 7px; border-right-width: 7px; border-bottom-width: 13px; }
-    .cat-ear.left { left: 7px; }
-    .cat-ear.right { right: 7px; }
-    .cat-eye { width: 7px; height: 7px; bottom: 14px; }
-    .cat-eye.left { left: 10px; }
-    .cat-eye.right { right: 10px; }
+    .panda-wrapper { position: relative; bottom: auto; right: auto; top: auto; left: auto; margin: 10px 0; }
+    .parrot-wrapper { position: relative; bottom: auto; left: auto; top: auto; right: auto; margin: 10px 0; }
+    .cat-wrapper { position: relative; top: auto; left: auto; bottom: auto; right: auto; margin: 10px 0; }
+    .panda-wrapper, .parrot-wrapper, .cat-wrapper { transform: none !important; }
+    .pets-row { flex-wrap: nowrap; gap: 6px; }
+    .pets-row .panda-wrapper,
+    .pets-row .parrot-wrapper,
+    .pets-row .cat-wrapper { margin: 0; }
+    .panda { width: 110px; height: 120px; }
+    .panda-head { width: 90px; height: 80px; }
+    .panda-body { width: 80px; height: 60px; }
+    .panda-ear { width: 28px; height: 28px; top: -6px; }
+    .panda-eye-patch { width: 26px; height: 30px; top: 23px; }
+    .panda-eye-patch.left { left: 15px; }
+    .panda-eye-patch.right { right: 15px; }
+    .panda-eye { width: 10px; height: 10px; top: 33px; }
+    .panda-eye.left { left: 22px; }
+    .panda-eye.right { right: 22px; }
+    .panda-nose { width: 14px; height: 10px; top: 50px; }
+    .panda-mouth { top: 60px; width: 20px; height: 10px; }
+    .panda-blush { top: 50px; width: 14px; height: 8px; }
+    .panda-blush.left { left: 12px; }
+    .panda-blush.right { right: 12px; }
+    .panda-paw { width: 24px; height: 17px; }
+    .panda-wave { top: 40px; right: -8px; width: 24px; height: 24px; }
+    .panda-body::before { width: 28px; height: 22px; top: 4px; left: 4px; }
+    .panda-body::after { width: 28px; height: 22px; top: 4px; right: 4px; }
+    .santa-hat { width: 50px; height: 34px; top: -15px; }
+    .santa-hat-body { border-left-width: 22px; border-right-width: 22px; border-bottom-width: 30px; }
+    .santa-hat-brim { width: 48px; height: 9px; }
+    .santa-hat-pom { width: 10px; height: 10px; }
+    .speech-bubble { max-width: 130px; font-size: 0.6rem; padding: 5px 8px; margin-bottom: 6px; }
+
+    .parrot-scene { width: 100px; height: 125px; }
+    .parrot { width: 48px; height: 70px; margin-bottom: 14px; }
+    .parrot-body { width: 34px; height: 44px; }
+    .parrot-body::after { width: 23px; height: 29px; top: 10px; }
+    .parrot-head { width: 30px; height: 30px; }
+    .parrot-eye { width: 8px; height: 8px; top: 10px; }
+    .parrot-eye.left { left: 7px; }
+    .parrot-eye.right { right: 7px; }
+    .parrot-beak { top: 16px; border-left-width: 5px; border-right-width: 5px; border-top-width: 9px; }
+    .parrot-beak::after { top: -8px; left: -2px; border-left-width: 3px; border-right-width: 3px; border-top-width: 6px; }
+    .parrot-crest { width: 10px; height: 12px; top: -6px; }
+    .parrot-wing { width: 14px; height: 24px; top: 28px; }
+    .parrot-tail { height: 18px; bottom: -12px; width: 6px; }
+    .parrot-feet { width: 20px; height: 7px; bottom: 3px; }
+    .parrot-feet::before, .parrot-feet::after { width: 8px; height: 7px; }
+    .parrot-scarf { bottom: 17px; width: 36px; height: 9px; }
+    .parrot-scarf::after { width: 6px; height: 15px; top: 3px; right: -5px; }
+    .branch { width: 115px; height: 9px; bottom: 12px; left: -5px; }
+    .branch-snow { width: 110px; height: 6px; bottom: 17px; }
+    .rowan { width: 36px; height: 42px; bottom: 24px; right: -5px; }
+    .rowan-stem { height: 36px; width: 3px; }
+    .rowan-berry { width: 6px; height: 6px; }
+    .parrot-speech { max-width: 110px; font-size: 0.55rem; padding: 5px 8px; }
+
+    .cat { width: 56px; height: 50px; }
+    .cat-body { width: 50px; height: 30px; }
+    .cat-head { width: 35px; height: 32px; bottom: 22px; }
+    .cat-ear { bottom: 47px; border-left-width: 6px; border-right-width: 6px; border-bottom-width: 12px; }
+    .cat-ear.left { left: 6px; }
+    .cat-ear.right { right: 6px; }
+    .cat-eye { width: 6px; height: 6px; bottom: 12px; }
+    .cat-eye.left { left: 9px; }
+    .cat-eye.right { right: 9px; }
     .cat-eye::after { width: 3px; height: 3px; }
-    .cat-nose { width: 6px; height: 4px; bottom: 8px; }
-    .cat-whisker { width: 14px; bottom: 9px; }
+    .cat-nose { width: 5px; height: 4px; bottom: 7px; }
+    .cat-whisker { width: 12px; bottom: 8px; }
     .cat-whisker.left1 { left: 2px; transform: rotate(-8deg); }
-    .cat-whisker.left2 { left: 2px; bottom: 6px; transform: rotate(8deg); }
+    .cat-whisker.left2 { left: 2px; bottom: 5px; transform: rotate(8deg); }
     .cat-whisker.right1 { right: 2px; transform: rotate(8deg); }
-    .cat-whisker.right2 { right: 2px; bottom: 6px; transform: rotate(-8deg); }
-    .cat-tail { width: 9px; height: 26px; right: -14px; bottom: 2px; transform-origin: bottom right; }
-    .cat-speech { max-width: 120px; font-size: 0.6rem; padding: 6px 9px; margin-bottom: 4px; }
-        .moon { width: 56px; height: 56px; top: 130px; right: 24px; }
-    .santa { width: 170px; height: 46px; }
+    .cat-whisker.right2 { right: 2px; bottom: 5px; transform: rotate(-8deg); }
+    .cat-tail { width: 8px; height: 22px; right: -12px; bottom: 2px; transform-origin: bottom right; }
+    .cat-speech { max-width: 105px; font-size: 0.55rem; padding: 5px 8px; margin-bottom: 3px; }
+
+    .moon { width: 50px; height: 50px; top: 150px; right: 20px; }
+    .santa { width: 150px; height: 40px; }
     .nav-menu {
       top: 0; left: 0; right: 0; transform: none;
       border-radius: 0; padding: 6px 8px;
@@ -1176,16 +1183,14 @@
       max-width: 100%; width: 100%;
       z-index: 70;
     }
-    .nav-menu a { font-size: 0.68rem; padding: 4px 7px; }
+    .nav-menu a { font-size: 0.65rem; padding: 3px 6px; }
     .garland { top: 40px; }
     .click-counter { top: 85px; left: 10px; font-size: 0.75rem; padding: 4px 10px; }
     .music-btn { top: 85px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
-    .scroll-nav { bottom: 12px; font-size: 0.65rem; padding: 4px 8px; }
-    .scroll-nav a { font-size: 0.65rem; padding: 3px 6px; }
     .up-btn { bottom: 70px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
     .calendar { grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-cell { font-size: 0.7rem; }
-    .family-btn { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
+    .family-btn { font-size: 0.78rem; padding: 0.45rem 0.8rem; }
     h1 { font-size: clamp(1.6rem, 8vw, 2.6rem); }
     .subtitle { font-size: 0.95rem; }
     .snowman { margin-top: 160px; }
@@ -1205,9 +1210,12 @@
     .snegurochka { width: 110px; height: 170px; }
     .sneg-head { width: 60px; height: 60px; }
     .sneg-kokoshnik { width: 68px; height: 38px; top: -14px; }
-    .sneg-eye { top: 24px; width: 7px; height: 7px; }
-    .sneg-eye.left { left: 15px; }
-    .sneg-eye.right { right: 15px; }
+    .sneg-eye { top: 22px; width: 8px; height: 10px; }
+    .sneg-eye.left { left: 13px; }
+    .sneg-eye.right { right: 13px; }
+    .sneg-lash { top: 18px; width: 10px; height: 2px; }
+    .sneg-lash.left { left: 11px; }
+    .sneg-lash.right { right: 11px; }
     .sneg-mouth { top: 40px; width: 18px; }
     .sneg-body { width: 76px; height: 104px; }
     .sneg-body::before { width: 54px; height: 15px; }
@@ -1234,16 +1242,11 @@
     .ded-staff { height: 140px; width: 8px; bottom: 20px; }
     .ded-arm { width: 30px; height: 60px; top: 125px; }
     .ded-glove { width: 18px; height: 18px; }
-
-    /* ПЕРСОНАЖИ — В ПОТОКЕ, ПОД КНОПКАМИ ПОЗДРАВЛЕНИЙ */
-    .panda-wrapper { position: relative; bottom: auto; right: auto; top: auto; left: auto; margin: 10px 0; }
-    .parrot-wrapper { position: relative; bottom: auto; left: auto; top: auto; right: auto; margin: 10px 0; }
-    .cat-wrapper { position: relative; top: auto; left: auto; bottom: auto; right: auto; margin: 10px 0; }
-    .panda-wrapper, .parrot-wrapper, .cat-wrapper { transform: none !important; }
   }
 </style>
 </head>
 <body>
+
   <div class="stars" id="stars"></div>
   <div class="moon"></div>
   <div class="frost-tl"></div>
@@ -1307,7 +1310,6 @@
 
   <div class="content">
 
-    <!-- СЕКЦИЯ 1: ГЛАВНАЯ -->
     <section id="sec-main">
       <h1>🎄 С Новым Годом! 🎄</h1>
       <p class="subtitle">Пусть этот год принесёт счастье, удачу и много поводов для радости!</p>
@@ -1367,85 +1369,86 @@
         <button class="family-btn" onclick="girlCongrats('паша')">🦜 Попугаю Паше</button>
       </div>
 
-   <div class="panda-wrapper" onclick="pandaTalk()">
-        <div class="speech-bubble" id="bubble">Нажми на меня! 🐼</div>
-        <div class="panda" id="pandaEl">
-          <div class="santa-hat">
-            <div class="santa-hat-body"></div>
-            <div class="santa-hat-brim"></div>
-            <div class="santa-hat-pom"></div>
-          </div>
-          <div class="panda-head">
-            <div class="panda-ear left"></div>
-            <div class="panda-ear right"></div>
-            <div class="panda-eye-patch left"></div>
-            <div class="panda-eye-patch right"></div>
-            <div class="panda-eye left"></div>
-            <div class="panda-eye right"></div>
-            <div class="panda-blush left"></div>
-            <div class="panda-blush right"></div>
-            <div class="panda-nose"></div>
-            <div class="panda-mouth"></div>
-          </div>
-          <div class="panda-body">
-            <div class="panda-paw left"></div>
-            <div class="panda-paw right"></div>
-          </div>
-          <div class="panda-wave"></div>
-        </div>
-      </div>
-
-      <div class="parrot-wrapper" onclick="parrotTalk()">
-        <div class="parrot-speech" id="parrotBubble">Паша тут! 🦜</div>
-        <div class="parrot-scene">
-          <div class="branch"></div>
-          <div class="branch-snow"></div>
-          <div class="rowan">
-            <div class="rowan-stem"></div>
-            <div class="rowan-berry" style="bottom:52px; left:18px;"></div>
-            <div class="rowan-berry" style="bottom:40px; left:26px;"></div>
-            <div class="rowan-berry" style="bottom:28px; left:18px;"></div>
-            <div class="rowan-berry" style="bottom:20px; left:28px;"></div>
-            <div class="rowan-berry" style="bottom:50px; right:16px;"></div>
-            <div class="rowan-berry" style="bottom:38px; right:24px;"></div>
-            <div class="rowan-berry" style="bottom:26px; right:16px;"></div>
-          </div>
-          <div class="parrot" id="parrotEl">
-            <div class="parrot-crest"></div>
-            <div class="parrot-tail"></div>
-            <div class="parrot-body"></div>
-            <div class="parrot-head">
-              <div class="parrot-eye left"></div>
-              <div class="parrot-eye right"></div>
-              <div class="parrot-beak"></div>
+      <div class="pets-row">
+        <div class="cat-wrapper" onclick="catTalk()">
+          <div class="cat-speech" id="catBubble">Кузя тут! 🐱</div>
+          <div class="cat">
+            <div class="cat-tail"></div>
+            <div class="cat-body"></div>
+            <div class="cat-ear left"></div>
+            <div class="cat-ear right"></div>
+            <div class="cat-head">
+              <div class="cat-eye left"></div>
+              <div class="cat-eye right"></div>
+              <div class="cat-nose"></div>
+              <div class="cat-whisker left1"></div>
+              <div class="cat-whisker left2"></div>
+              <div class="cat-whisker right1"></div>
+              <div class="cat-whisker right2"></div>
             </div>
-            <div class="parrot-wing left"></div>
-            <div class="parrot-wing right"></div>
-            <div class="parrot-feet"></div>
-            <div class="parrot-scarf"></div>
           </div>
         </div>
-      </div>
 
-      <div class="cat-wrapper" onclick="catTalk()">
-        <div class="cat-speech" id="catBubble">Кузя тут! 🐱</div>
-        <div class="cat">
-          <div class="cat-tail"></div>
-          <div class="cat-body"></div>
-          <div class="cat-ear left"></div>
-          <div class="cat-ear right"></div>
-          <div class="cat-head">
-            <div class="cat-eye left"></div>
-            <div class="cat-eye right"></div>
-            <div class="cat-nose"></div>
-            <div class="cat-whisker left1"></div>
-            <div class="cat-whisker left2"></div>
-            <div class="cat-whisker right1"></div>
-            <div class="cat-whisker right2"></div>
+        <div class="parrot-wrapper" onclick="parrotTalk()">
+          <div class="parrot-speech" id="parrotBubble">Паша тут! 🦜</div>
+          <div class="parrot-scene">
+            <div class="branch"></div>
+            <div class="branch-snow"></div>
+            <div class="rowan">
+              <div class="rowan-stem"></div>
+              <div class="rowan-berry" style="bottom:52px; left:18px;"></div>
+              <div class="rowan-berry" style="bottom:40px; left:26px;"></div>
+              <div class="rowan-berry" style="bottom:28px; left:18px;"></div>
+              <div class="rowan-berry" style="bottom:20px; left:28px;"></div>
+              <div class="rowan-berry" style="bottom:50px; right:16px;"></div>
+              <div class="rowan-berry" style="bottom:38px; right:24px;"></div>
+              <div class="rowan-berry" style="bottom:26px; right:16px;"></div>
+            </div>
+            <div class="parrot" id="parrotEl">
+              <div class="parrot-crest"></div>
+              <div class="parrot-tail"></div>
+              <div class="parrot-body"></div>
+              <div class="parrot-head">
+                <div class="parrot-eye left"></div>
+                <div class="parrot-eye right"></div>
+                <div class="parrot-beak"></div>
+              </div>
+              <div class="parrot-wing left"></div>
+              <div class="parrot-wing right"></div>
+              <div class="parrot-feet"></div>
+              <div class="parrot-scarf"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panda-wrapper" onclick="pandaTalk()">
+          <div class="speech-bubble" id="bubble">Нажми на меня! 🐼</div>
+          <div class="panda" id="pandaEl">
+            <div class="santa-hat">
+              <div class="santa-hat-body"></div>
+              <div class="santa-hat-brim"></div>
+              <div class="santa-hat-pom"></div>
+            </div>
+            <div class="panda-head">
+              <div class="panda-ear left"></div>
+              <div class="panda-ear right"></div>
+              <div class="panda-eye-patch left"></div>
+              <div class="panda-eye-patch right"></div>
+              <div class="panda-eye left"></div>
+              <div class="panda-eye right"></div>
+              <div class="panda-blush left"></div>
+              <div class="panda-blush right"></div>
+              <div class="panda-nose"></div>
+              <div class="panda-mouth"></div>
+            </div>
+            <div class="panda-body">
+              <div class="panda-paw left"></div>
+              <div class="panda-paw right"></div>
+            </div>
+            <div class="panda-wave"></div>
           </div>
         </div>
       </div>
-        
 
       <button class="btn" onclick="launchConfetti()">Нажми для салюта 🎆</button>
       <button class="snow-btn" onclick="heavySnow()">❄️ Снегопад!</button>
@@ -1460,10 +1463,8 @@
         <button class="share-btn" onclick="shareTG()">Поделиться в Telegram</button>
         <button class="share-btn vk" onclick="shareVK()">Поделиться в ВК</button>
       </div>
+    </section>
 
-
-
-    <!-- СЕКЦИЯ 2: СНЕГОВИК -->
     <section id="sec-snowman">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">⛄ Снеговик-почтовик</h2>
       <p class="subtitle">Нажми на снеговика — он передаст привет!</p>
@@ -1483,12 +1484,11 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ 3: СНЕГУРОЧКА -->
     <section id="sec-snegurochka">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#4ecdc4;">❄️ Снегурочка</h2>
       <p class="subtitle">Снегурочка предлагает позвать Дедушку Мороза!</p>
       <div class="snegurochka-block">
-         <div class="snegurochka" onclick="snegurochkaTalk()">
+        <div class="snegurochka" onclick="snegurochkaTalk()">
           <div class="sneg-bow"></div>
           <div class="sneg-body">
             <div class="sneg-pattern">❄</div>
@@ -1510,7 +1510,6 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ 4: КАЛЕНДАРЬ -->
     <section id="sec-calendar">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">📅 Календарь пожеланий</h2>
       <p class="subtitle">Нажимай на окошки — открывай пожелания!</p>
@@ -1518,7 +1517,6 @@
       <div class="cal-wish" id="calWish"></div>
     </section>
 
-    <!-- СЕКЦИЯ 5: ПОЛЕ ЖЕЛАНИЙ -->
     <section id="sec-wish">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">✨ Загадай желание</h2>
       <p class="subtitle">Напиши желание — оно улетит в небо звёздочкой!</p>
@@ -1529,7 +1527,6 @@
       <div class="wish-list" id="wishList"></div>
     </section>
 
-    <!-- СЕКЦИЯ 6: ШАР ПРЕДСКАЗАНИЙ -->
     <section id="sec-predict">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#b06bff;">🔮 Шар предсказаний</h2>
       <p class="subtitle">Нажми на шар — узнай, что тебя ждёт в новом году!</p>
@@ -1538,7 +1535,6 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ 7: СТИХИ -->
     <section id="sec-poems">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">📖 Новогодние стихи</h2>
       <p class="subtitle">Нажми на блок — следующий стих</p>
@@ -1548,14 +1544,12 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ 8: ТОП-5 -->
     <section id="sec-top5">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#4ecdc4;">✅ Топ-5 за год</h2>
       <p class="subtitle">Отметь, что уже сделал(а) в этом году!</p>
       <div class="top5-list" id="top5List"></div>
     </section>
 
-    <!-- СЕКЦИЯ 9: ВИКТОРИНА -->
     <section id="sec-quiz">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#b06bff;">🧠 Новогодняя викторина</h2>
       <p class="subtitle">5 вопросов — проверь себя!</p>
@@ -1567,7 +1561,6 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ 10: ИГРЫ -->
     <section id="sec-games">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#4ecdc4;">🎮 Мини-игры</h2>
       <p class="subtitle">Собери подарки! Лови их пальцем/мышкой</p>
@@ -1576,7 +1569,6 @@
       <button class="game-btn" onclick="startGame()">▶️ Начать игру</button>
     </section>
 
-    <!-- СЕКЦИЯ 11: ПОЗДРАВЛЕНИЯ -->
     <section id="sec-congrats">
       <h2 style="font-size: clamp(1.5rem,5vw,3rem); text-align:center; color:#ffd700;">💌 Поздравь всех с Новым годом</h2>
       <p class="subtitle">Напиши поздравление — его увидят все!</p>
@@ -1589,7 +1581,6 @@
 
   </div>
 
-  <!-- ДЕД МОРОЗ (детализированный) -->
   <div class="ded-moroz" id="dedMoroz">
     <div class="ded-staff"></div>
     <div class="ded-body"></div>
@@ -1612,21 +1603,8 @@
     </div>
   </div>
 
-  <nav class="scroll-nav">
-    <a href="#sec-main">🏠</a>
-    <a href="#sec-snowman">⛄</a>
-    <a href="#sec-snegurochka">❄️</a>
-    <a href="#sec-calendar">📅</a>
-    <a href="#sec-wish">✨</a>
-    <a href="#sec-predict">🔮</a>
-    <a href="#sec-poems">📖</a>
-    <a href="#sec-top5">✅</a>
-    <a href="#sec-quiz">🧠</a>
-    <a href="#sec-games">🎮</a>
-    <a href="#sec-congrats">💌</a>
-  </nav>
-
   <button class="up-btn" id="upBtn" onclick="scrollToTop()">↑</button>
+
 <script>
   // ===== ЗВЁЗДЫ =====
   const starsEl = document.getElementById('stars');
@@ -1732,7 +1710,7 @@
     animate();
   }
 
-  // ===== ЗВУК КЛИКА (тихий динь) =====
+  // ===== ЗВУК КЛИКА =====
   let audioCtx = null;
   function clickDing() {
     try {
@@ -1749,7 +1727,7 @@
     } catch (e) {}
   }
 
-  // ===== ОЗВУЧКА ОТКЛЮЧЕНА (только callback) =====
+  // ===== ОЗВУЧКА ОТКЛЮЧЕНА =====
   function say(text, pitch = 1.2, rate = 1, onEnd = null) {
     if (onEnd) onEnd();
   }
@@ -2089,7 +2067,6 @@
     catTimeout = setTimeout(() => catBubble.classList.remove('show'), 4000);
   }
 
-  // ===== СНЕГОВИК (облачко с сообщением) =====
   function snowmanTalk() {
     const phrases = [
       "⛄ Привет от Киры! С Новым Годом!",
@@ -2116,7 +2093,6 @@
     setTimeout(() => b.remove(), 4000);
   }
 
-  // ===== СНЕГУРОЧКА И ДЕД МОРОЗ =====
   function snegurochkaTalk() {
     const phrases = [
       "❄️ Привет! Позови Дедушку Мороза!",
@@ -2147,7 +2123,6 @@
     setTimeout(() => ded.classList.remove('show'), 6000);
   }
 
-  // ===== ПРЕДСКАЗАНИЯ =====
   const predictions = [
     "Тебя ждёт удача во всех начинаниях!",
     "В новом году ты найдёшь новых друзей!",
@@ -2168,7 +2143,6 @@
     launchConfetti();
   }
 
-  // ===== СТИХИ =====
   const poems = [
     { title: "Новый год", text: "Снег кружится за окном,\nЁлка светится огнём.\nСчастья, радости, тепла —\nВот что пожелать могла!" },
     { title: "Зимняя сказка", text: "Зимний вечер, снег идёт,\nСказка в гости к нам идёт.\nПусть исполнит Новый год\nВсё, о чём душа мечтает!" },
@@ -2185,7 +2159,6 @@
   }
   nextPoem();
 
-  // ===== ТОП-5 =====
   const top5 = [
     "Отдохнул(а) с семьёй",
     "Купил(а) что-то дорогое",
@@ -2205,7 +2178,6 @@
     top5List.appendChild(el);
   });
 
-  // ===== ВИКТОРИНА =====
   const quizData = [
     { q: "Какой год считается годом Дракона?", a: ["2024", "2025", "2023"], correct: 0 },
     { q: "Кто приносит подарки детям в России?", a: ["Санта", "Дед Мороз", "Николай"], correct: 1 },
@@ -2250,13 +2222,12 @@
   }
   renderQuiz();
 
-   // ===== ИГРА =====
+  // ===== ИГРА =====
   let gameActive = false;
   let gameScore = 0;
   let gameInterval = null;
   let gameAnimFrame = null;
   let gameItems = [];
-
   function startGame() {
     if (gameInterval) clearInterval(gameInterval);
     if (gameAnimFrame) cancelAnimationFrame(gameAnimFrame);
@@ -2266,7 +2237,6 @@
     const area = document.getElementById('gameArea');
     area.innerHTML = '';
     gameItems = [];
-
     gameInterval = setInterval(spawnGift, 900);
     let last = performance.now();
     function animate(now) {
@@ -2285,7 +2255,6 @@
       gameAnimFrame = requestAnimationFrame(animate);
     }
     gameAnimFrame = requestAnimationFrame(animate);
-
     setTimeout(() => {
       gameActive = false;
       clearInterval(gameInterval);
@@ -2293,7 +2262,6 @@
       gameItems = [];
     }, 15000);
   }
-
   function spawnGift() {
     if (!gameActive) return;
     const area = document.getElementById('gameArea');
@@ -2305,7 +2273,6 @@
     el.style.left = x + 'px';
     el.style.top = '-40px';
     el.style.position = 'absolute';
-
     const onCatch = (e) => {
       e.stopPropagation();
       if (!gameActive) return;
@@ -2317,44 +2284,66 @@
     };
     el.addEventListener('click', onCatch);
     el.addEventListener('touchstart', onCatch, { passive: true });
-
     area.appendChild(el);
-    gameItems.push({
-      el,
-      x,
-      y: -40,
-      speed: 120 + Math.random() * 80
-    });
-
+    gameItems.push({ el, x, y: -40, speed: 120 + Math.random() * 80 });
     setTimeout(() => { if (el.parentNode) el.remove(); }, 6000);
   }
 
-
-  // ===== ПОЗДРАВЛЕНИЯ ДЛЯ ВСЕХ =====
+  // ===== ПОЗДРАВЛЕНИЯ ДЛЯ ВСЕХ (JSONBin.io) =====
+  const JSONBIN_BIN_ID = 'ВСТАВЬ_СЮДА_BIN_ID';
+  const JSONBIN_MASTER_KEY = 'ВСТАВЬ_СЮДА_MASTER_KEY';
+  const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
   const congratsList = document.getElementById('congratsList');
-  function loadCongrats() {
-    const saved = JSON.parse(localStorage.getItem('congrats') || '[]');
-    congratsList.innerHTML = '';
-    saved.forEach((c) => {
-      const el = document.createElement('div');
-      el.className = 'congrats-item';
-      el.innerHTML = '<span class="congrats-author">' + (c.author || 'Аноним') + '</span>' + c.text;
-      congratsList.appendChild(el);
-    });
+
+  async function loadCongrats() {
+    try {
+      const res = await fetch(JSONBIN_URL + '/latest', {
+        headers: { 'X-Master-Key': JSONBIN_MASTER_KEY }
+      });
+      const data = await res.json();
+      const list = (data.record && data.record.congrats) || [];
+      congratsList.innerHTML = '';
+      list.forEach((c) => {
+        const el = document.createElement('div');
+        el.className = 'congrats-item';
+        el.innerHTML = '<span class="congrats-author">' + (c.author || 'Аноним') + '</span>' + c.text;
+        congratsList.appendChild(el);
+      });
+    } catch (e) {
+      console.warn('Не удалось загрузить поздравления:', e);
+    }
   }
-  function addCongrats() {
+
+  async function addCongrats() {
     const input = document.getElementById('congratsInput');
     const val = input.value.trim();
     if (!val) return;
-    const saved = JSON.parse(localStorage.getItem('congrats') || '[]');
-    saved.unshift({ text: val, author: userName || 'Аноним' });
-    localStorage.setItem('congrats', JSON.stringify(saved));
-    input.value = '';
-    loadCongrats();
-    launchConfetti();
-    clickDing();
+    try {
+      const res = await fetch(JSONBIN_URL + '/latest', {
+        headers: { 'X-Master-Key': JSONBIN_MASTER_KEY }
+      });
+      const data = await res.json();
+      const list = (data.record && data.record.congrats) || [];
+      list.unshift({ text: val, author: userName || 'Аноним', date: Date.now() });
+      await fetch(JSONBIN_URL, {
+        method: 'PUT',
+        headers: {
+          'X-Master-Key': JSONBIN_MASTER_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ congrats: list })
+      });
+      input.value = '';
+      loadCongrats();
+      launchConfetti();
+      clickDing();
+    } catch (e) {
+      alert('Не удалось отправить поздравление. Попробуй ещё раз.');
+      console.warn(e);
+    }
   }
   loadCongrats();
+  setInterval(loadCongrats, 30000);
 
   // ===== ШАРИНГ =====
   function shareTG() {
@@ -2378,16 +2367,23 @@
     }
   }
 
-  // ===== СКРОЛЛ / КНОПКА НАВЕРХ / ПЕРСОНАЖИ =====
+  // ===== СКРОЛЛ: ПЕРСОНАЖИ ОСТАЮТСЯ С ПОЛЬЗОВАТЕЛЕМ =====
   window.addEventListener('scroll', () => {
     const btn = document.getElementById('upBtn');
     if (window.scrollY > 400) btn.classList.add('show');
     else btn.classList.remove('show');
-    const wrappers = document.querySelectorAll('.panda-wrapper, .parrot-wrapper, .cat-wrapper');
-    if (window.scrollY > window.innerHeight * 0.8) {
-      wrappers.forEach(w => w.classList.add('hide-on-scroll'));
+    const scrolled = window.scrollY > window.innerHeight * 0.6;
+    const parrot = document.querySelector('.parrot-wrapper');
+    const cat = document.querySelector('.cat-wrapper');
+    const panda = document.querySelector('.panda-wrapper');
+    if (scrolled) {
+      parrot.classList.add('on-scroll');
+      cat.classList.add('on-scroll');
+      panda.classList.add('on-scroll');
     } else {
-      wrappers.forEach(w => w.classList.remove('hide-on-scroll'));
+      parrot.classList.remove('on-scroll');
+      cat.classList.remove('on-scroll');
+      panda.classList.remove('on-scroll');
     }
   });
   function scrollToTop() {
@@ -2421,3 +2417,5 @@
 </script>
 </body>
 </html>
+
+
