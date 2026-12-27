@@ -925,160 +925,174 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
   }
 
-  .parrot-scene {
-    position: relative; width: 200px; height: 230px;
+    .parrot-scene {
+    position: relative; width: 180px; height: 210px;
     display: flex; align-items: flex-end; justify-content: center;
   }
   .branch {
-    position: absolute; bottom: 20px; left: -10px;
-    width: 220px; height: 14px;
+    position: absolute; bottom: 14px; left: -12px;
+    width: 204px; height: 12px;
     background: linear-gradient(180deg, #8B5A2B 0%, #6B4423 55%, #4a2f18 100%);
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.4), inset 0 2px 3px rgba(255,255,255,0.15);
     z-index: 1;
   }
   .branch-snow {
-    position: absolute; bottom: 30px; left: 0; width: 210px; height: 10px;
+    position: absolute; bottom: 22px; left: 0; width: 190px; height: 8px;
     background: linear-gradient(180deg, #fff 0%, #e8f0f8 100%);
-    border-radius: 10px 10px 4px 4px; z-index: 2;
+    border-radius: 8px 8px 4px 4px; z-index: 2;
     box-shadow: 0 2px 6px rgba(255,255,255,0.4);
   }
   .rowan {
-    position: absolute; bottom: 40px; right: -8px; width: 60px; height: 70px; z-index: 2;
+    position: absolute; bottom: 30px; right: -6px; width: 56px; height: 64px; z-index: 2;
   }
   .rowan-stem {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 4px; height: 60px; background: #6b4423; border-radius: 2px;
+    width: 4px; height: 56px; background: #6b4423; border-radius: 2px;
   }
   .rowan-berry {
-    position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    position: absolute; width: 9px; height: 9px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #d62828 70%, #a01818 100%);
     box-shadow: 0 0 6px rgba(255,80,80,0.5);
   }
   .parrot {
-    position: relative; width: 90px; height: 130px; z-index: 3;
-    margin-bottom: 24px;
-    animation: parrotBob 1.6s ease-in-out infinite;
+    position: relative; width: 80px; height: 120px; z-index: 3;
+    margin-bottom: 20px;
+    animation: parrotBob 2s ease-in-out infinite;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
     transition: transform 0.5s ease;
   }
   @keyframes parrotBob {
-    0%,100% { transform: translateY(0) rotate(-1.5deg); }
-    50% { transform: translateY(-4px) rotate(1.5deg); }
+    0%,100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-3px) rotate(1deg); }
   }
   .parrot.fly { animation: parrotFly 2.5s ease-in-out; }
   @keyframes parrotFly {
     0% { transform: translate(0,0) rotate(0); }
-    25% { transform: translate(40px,-120px) rotate(-15deg); }
-    50% { transform: translate(80px,-180px) rotate(0); }
-    75% { transform: translate(40px,-100px) rotate(15deg); }
+    25% { transform: translate(30px,-90px) rotate(-12deg); }
+    50% { transform: translate(60px,-140px) rotate(0); }
+    75% { transform: translate(30px,-80px) rotate(12deg); }
     100% { transform: translate(0,0) rotate(0); }
   }
+  /* Тело — белое, грудка голубая */
   .parrot-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 62px; height: 80px;
-    background: linear-gradient(180deg, #fff 0%, #f0f4f8 45%, #dbe7f0 100%);
+    width: 56px; height: 76px;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f6fa 50%, #dbe7f0 100%);
     border-radius: 50% 50% 45% 45%;
-    box-shadow: inset -6px -6px 12px rgba(0,0,0,0.12), inset 4px 4px 10px rgba(255,255,255,0.9);
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.12), inset 4px 4px 8px rgba(255,255,255,0.9);
+    z-index: 2;
   }
   .parrot-body::after {
-    content: ''; position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-    width: 42px; height: 52px;
-    background: radial-gradient(ellipse at 50% 40%, #7ec8f5 0%, #4aa8e0 55%, #2b7fb8 100%);
+    content: ''; position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    width: 38px; height: 44px;
+    background: radial-gradient(ellipse at 50% 40%, #8ad4fa 0%, #4aa8e0 55%, #2b7fb8 100%);
     border-radius: 50%;
     box-shadow: inset -3px -3px 6px rgba(0,0,0,0.15), inset 3px 3px 6px rgba(255,255,255,0.4);
+    z-index: 3;
   }
+  /* Голова — жёлтая, ровный круг */
   .parrot-head {
     position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 54px; height: 54px;
+    width: 48px; height: 48px;
     background: radial-gradient(ellipse at 40% 35%, #fff3a0 0%, #ffd93d 55%, #f0b800 100%);
     border-radius: 50%;
     box-shadow: inset -4px -4px 8px rgba(0,0,0,0.15), inset 3px 3px 8px rgba(255,255,255,0.8);
-    z-index: 2;
+    z-index: 4;
   }
-
-    .parrot-eye {
-      width: 8px; height: 10px; top: 9px;
-      background: radial-gradient(ellipse at 40% 35%, #ffffff 0%, #e8e8e8 60%, #b8b8b8 100%);
-      border-radius: 50%;
-      box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
-    }
-    .parrot-eye.left { left: 6px; }
-    .parrot-eye.right { right: 6px; }
-    .parrot-eye::after {
-      content: ''; position: absolute; top: 3px; left: 2px;
-      width: 4px; height: 4px;
-      background: radial-gradient(circle at 30% 30%, #222 0%, #000 100%);
-      border-radius: 50%;
-    }  
-
-  .parrot-beak {
-    position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 9px solid transparent; border-right: 9px solid transparent;
-    border-top: 17px solid #f39c12;
-    border-radius: 3px; z-index: 3;
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-  }
-  .parrot-beak::after {
-    content: ''; position: absolute; top: -15px; left: -5px;
-    width: 0; height: 0;
-    border-left: 5px solid transparent; border-right: 5px solid transparent;
-    border-top: 10px solid #e67e22; border-radius: 2px;
-  }
+  /* Хохолок */
   .parrot-crest {
-    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-    width: 18px; height: 22px;
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 16px; height: 20px;
     background: radial-gradient(ellipse at 40% 30%, #fff3a0 0%, #ffd93d 70%, #f0b800 100%);
     border-radius: 50% 50% 0 0;
     transform-origin: bottom center;
-    animation: crestBob 1.6s ease-in-out infinite; z-index: 1;
+    animation: crestBob 1.8s ease-in-out infinite;
+    z-index: 3;
   }
   @keyframes crestBob {
     0%,100% { transform: translateX(-50%) rotate(-8deg); }
     50% { transform: translateX(-50%) rotate(8deg); }
   }
+  /* Глаза — ровные, круглые, с бликом */
+  .parrot-eye {
+    position: absolute; top: 16px; width: 11px; height: 11px;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #e8e8e8 60%, #b0b0b0 100%);
+    border-radius: 50%; box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+    z-index: 6;
+  }
+  .parrot-eye.left { left: 9px; }
+  .parrot-eye.right { right: 9px; }
+  .parrot-eye::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 5px; height: 5px;
+    background: #111; border-radius: 50%;
+  }
+  .parrot-eye::before {
+    content: ''; position: absolute; top: 2px; left: 4px; width: 3px; height: 3px;
+    background: #fff; border-radius: 50%; z-index: 2;
+  }
+  /* Клюв — изогнутый, по центру головы */
+  .parrot-beak {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 7px solid transparent; border-right: 7px solid transparent;
+    border-top: 14px solid #f39c12;
+    border-radius: 3px; z-index: 7;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+  }
+  .parrot-beak::after {
+    content: ''; position: absolute; top: -12px; left: -4px;
+    width: 0; height: 0;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 8px solid #e67e22; border-radius: 2px;
+  }
+  /* Крылья — по бокам тела */
   .parrot-wing {
-    position: absolute; top: 52px; width: 24px; height: 44px;
+    position: absolute; top: 44px; width: 20px; height: 38px;
     background: linear-gradient(180deg, #fff 0%, #e8f1f8 50%, #cfe0ee 100%);
     border-radius: 50%; transform-origin: top center;
-    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.2);
-    z-index: 3;
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 5;
   }
-  .parrot-wing.left { left: 2px; transform: rotate(14deg); animation: flapL 0.7s ease-in-out infinite; }
-  .parrot-wing.right { right: 2px; transform: rotate(-14deg); animation: flapR 0.7s ease-in-out infinite; }
-  @keyframes flapL { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(40deg); } }
-  @keyframes flapR { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(-40deg); } }
+  .parrot-wing.left { left: 2px; transform: rotate(12deg); animation: flapL 0.8s ease-in-out infinite; }
+  .parrot-wing.right { right: 2px; transform: rotate(-12deg); animation: flapR 0.8s ease-in-out infinite; }
+  @keyframes flapL { 0%,100% { transform: rotate(12deg); } 50% { transform: rotate(30deg); } }
+  @keyframes flapR { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(-30deg); } }
+  /* Хвост — голубой, снизу */
   .parrot-tail {
-    position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
-    width: 10px; height: 34px;
+    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    width: 9px; height: 30px;
     background: linear-gradient(180deg, #4aa8e0 0%, #2b7fb8 60%, #1e5f8a 100%);
-    border-radius: 5px; z-index: 1; box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    border-radius: 5px; z-index: 1;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
   }
+  /* Лапы — на ветке */
   .parrot-feet {
-    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-    width: 34px; height: 12px; z-index: 3;
+    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 28px; height: 10px; z-index: 6;
   }
   .parrot-feet::before, .parrot-feet::after {
-    content: ''; position: absolute; bottom: 0; width: 14px; height: 12px;
+    content: ''; position: absolute; bottom: 0; width: 12px; height: 10px;
     background: linear-gradient(180deg, #f39c12 0%, #d68910 100%);
     border-radius: 0 0 50% 50%;
   }
-  .parrot-feet::before { left: 2px; } .parrot-feet::after { right: 2px; }
+  .parrot-feet::before { left: 0; }
+  .parrot-feet::after { right: 0; }
+  /* Шарф — на грудке */
   .parrot-scarf {
-    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-    width: 64px; height: 14px; background: #d62828; border-radius: 8px; z-index: 4;
+    position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+    width: 52px; height: 12px; background: #d62828; border-radius: 7px; z-index: 6;
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
   .parrot-scarf::after {
-    content: ''; position: absolute; top: 6px; right: -8px;
-    width: 10px; height: 26px; background: #d62828; border-radius: 4px;
+    content: ''; position: absolute; top: 5px; right: -6px;
+    width: 8px; height: 22px; background: #d62828; border-radius: 4px;
     transform: rotate(8deg);
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
   .parrot-speech {
     background: #fff; color: #222; padding: 10px 14px; border-radius: 18px;
-    font-size: 0.9rem; font-weight: 600; max-width: 210px; text-align: center;
+    font-size: 0.88rem; font-weight: 600; max-width: 200px; text-align: center;
     margin-bottom: 8px; position: relative; opacity: 0;
     transform: translateY(10px) scale(0.9); transition: all 0.4s ease;
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
