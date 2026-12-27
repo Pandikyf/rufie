@@ -388,51 +388,6 @@
     z-index: 70; transition: right 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
   }
-    @media (max-width: 600px) {
-       .ded-speech {
-      right: auto; left: 50%; top: 30%;
-      transform: translateX(-50%) translateY(10px) scale(0.9);
-      max-width: 240px; font-size: 0.9rem;
-    }
-    .ded-speech.show { transform: translateX(-50%) translateY(0) scale(1); }
-    .ded-speech::after {
-      right: 50%; top: auto; bottom: -12px;
-      transform: translateX(50%);
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 12px solid #fff;
-      border-bottom: none;
-    
-    }
-  }
-  .ded-speech.show { opacity: 1; transform: translateY(0) scale(1); }
-  .ded-speech::after {
-    content: ''; position: absolute; right: -12px; top: 50%;
-    transform: translateY(-50%);
-    border-top: 12px solid transparent;
-    border-bottom: 12px solid transparent;
-    border-left: 12px solid #fff;
-  }
-     .ded-speech {
-    position: fixed; right: 260px; top: 30%;
-    background: #fff; color: #222;
-    padding: 16px 22px; border-radius: 22px;
-    font-size: 1.05rem; font-weight: 700; text-align: center;
-    max-width: 280px;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
-    opacity: 0; transform: translateY(10px) scale(0.9);
-    transition: all 0.4s ease;
-    z-index: 9999;
-    pointer-events: none;
-  }
-  .ded-speech.show { opacity: 1; transform: translateY(0) scale(1); }
-  .ded-speech::after {
-    content: ''; position: absolute; right: -12px; top: 50%;
-    transform: translateY(-50%);
-    border-top: 12px solid transparent;
-    border-bottom: 12px solid transparent;
-    border-left: 12px solid #fff;
-  }
   .ded-moroz.show { right: 0; pointer-events: auto; }
   .ded-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -564,6 +519,26 @@
     width: 24px; height: 24px;
     background: radial-gradient(circle at 35% 30%, #fff 0%, #e8e8e8 60%, #c0c0c0 100%);
     border-radius: 50%; z-index: 3;
+  }
+  .ded-speech {
+    position: fixed; right: 260px; top: 40%;
+    background: #fff; color: #222;
+    padding: 16px 22px; border-radius: 22px;
+    font-size: 1.05rem; font-weight: 700; text-align: center;
+    max-width: 280px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    opacity: 0; transform: translateY(10px) scale(0.9);
+    transition: all 0.4s ease;
+    z-index: 9999;
+    pointer-events: none;
+  }
+  .ded-speech.show { opacity: 1; transform: translateY(0) scale(1); }
+  .ded-speech::after {
+    content: ''; position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%);
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 12px solid #fff;
   }
 
   .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 560px; margin-top: 24px; width: 100%; }
@@ -923,7 +898,7 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
   }
 
-    .parrot-scene {
+  .parrot-scene {
     position: relative; width: 180px; height: 210px;
     display: flex; align-items: flex-end; justify-content: center;
   }
@@ -972,7 +947,6 @@
     75% { transform: translate(30px,-80px) rotate(12deg); }
     100% { transform: translate(0,0) rotate(0); }
   }
-  /* Тело — белое, грудка голубая */
   .parrot-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
     width: 56px; height: 76px;
@@ -989,7 +963,6 @@
     box-shadow: inset -3px -3px 6px rgba(0,0,0,0.15), inset 3px 3px 6px rgba(255,255,255,0.4);
     z-index: 3;
   }
-  /* Голова — жёлтая, ровный круг */
   .parrot-head {
     position: absolute; top: 0; left: 50%; transform: translateX(-50%);
     width: 48px; height: 48px;
@@ -998,7 +971,6 @@
     box-shadow: inset -4px -4px 8px rgba(0,0,0,0.15), inset 3px 3px 8px rgba(255,255,255,0.8);
     z-index: 4;
   }
-  /* Хохолок */
   .parrot-crest {
     position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
     width: 16px; height: 20px;
@@ -1012,7 +984,6 @@
     0%,100% { transform: translateX(-50%) rotate(-8deg); }
     50% { transform: translateX(-50%) rotate(8deg); }
   }
-  /* Глаза — ровные, круглые, с бликом */
   .parrot-eye {
     position: absolute; top: 16px; width: 11px; height: 11px;
     background: radial-gradient(circle at 35% 30%, #fff 0%, #e8e8e8 60%, #b0b0b0 100%);
@@ -1029,7 +1000,6 @@
     content: ''; position: absolute; top: 2px; left: 4px; width: 3px; height: 3px;
     background: #fff; border-radius: 50%; z-index: 2;
   }
-  /* Клюв — изогнутый, по центру головы */
   .parrot-beak {
     position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
     width: 0; height: 0;
@@ -1044,7 +1014,6 @@
     border-left: 4px solid transparent; border-right: 4px solid transparent;
     border-top: 8px solid #e67e22; border-radius: 2px;
   }
-  /* Крылья — по бокам тела */
   .parrot-wing {
     position: absolute; top: 44px; width: 20px; height: 38px;
     background: linear-gradient(180deg, #fff 0%, #e8f1f8 50%, #cfe0ee 100%);
@@ -1056,7 +1025,6 @@
   .parrot-wing.right { right: 2px; transform: rotate(-12deg); animation: flapR 0.8s ease-in-out infinite; }
   @keyframes flapL { 0%,100% { transform: rotate(12deg); } 50% { transform: rotate(30deg); } }
   @keyframes flapR { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(-30deg); } }
-  /* Хвост — голубой, снизу */
   .parrot-tail {
     position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
     width: 9px; height: 30px;
@@ -1064,7 +1032,6 @@
     border-radius: 5px; z-index: 1;
     box-shadow: 0 3px 6px rgba(0,0,0,0.3);
   }
-  /* Лапы — на ветке */
   .parrot-feet {
     position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
     width: 28px; height: 10px; z-index: 6;
@@ -1076,7 +1043,6 @@
   }
   .parrot-feet::before { left: 0; }
   .parrot-feet::after { right: 0; }
-  /* Шарф — на грудке */
   .parrot-scarf {
     position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
     width: 52px; height: 12px; background: #d62828; border-radius: 7px; z-index: 6;
@@ -1160,8 +1126,7 @@
     border-style: solid; border-color: #fff transparent transparent;
   }
 
-   @media (max-width: 600px) {
-    /* Отступы */
+  @media (max-width: 600px) {
     section { padding: 120px 16px 80px; }
     h1 { font-size: clamp(1.6rem, 8vw, 2.6rem); }
     .subtitle { font-size: 0.95rem; }
@@ -1199,7 +1164,6 @@
     .music-btn { top: 85px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
     .up-btn { bottom: 70px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
 
-    /* Снегурочка */
     .snegurochka { width: 110px; height: 170px; }
     .sneg-head { width: 60px; height: 60px; }
     .sneg-kokoshnik { width: 68px; height: 38px; top: -14px; }
@@ -1218,7 +1182,6 @@
     .sneg-bow { width: 18px; height: 12px; top: 6px; right: 10px; }
     .sneg-bow::before, .sneg-bow::after { width: 10px; height: 11px; }
 
-    /* Дед Мороз */
     .ded-moroz { width: 190px; height: 250px; }
     .ded-body { width: 120px; height: 120px; }
     .ded-head { width: 84px; height: 84px; top: 45px; }
@@ -1237,8 +1200,27 @@
     .ded-staff { height: 140px; width: 8px; bottom: 20px; }
     .ded-arm { width: 30px; height: 60px; top: 125px; }
     .ded-glove { width: 18px; height: 18px; }
+    .ded-speech {
+      right: auto;
+      left: 8px;
+      top: 30%;
+      transform: translateY(10px) scale(0.9);
+      max-width: 200px;
+      font-size: 0.8rem;
+      padding: 10px 14px;
+    }
+    .ded-speech.show { transform: translateY(0) scale(1); }
+    .ded-speech::after {
+      right: auto;
+      left: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-right: 12px solid #fff;
+      border-left: none;
+    }
 
-    /* ===== ПЕРСОНАЖИ — В ПОТОКЕ, МЕЖДУ КНОПКАМИ И САЛЮТОМ ===== */
     .pets-row {
       display: flex;
       justify-content: center;
@@ -1259,8 +1241,6 @@
     .pets-row .cat-wrapper { order: 1; }
     .pets-row .parrot-wrapper { order: 2; }
     .pets-row .panda-wrapper { order: 3; }
-
-    /* Убираем «уезжание» при скролле на телефоне */
     .panda-wrapper.on-scroll,
     .parrot-wrapper.on-scroll,
     .cat-wrapper.on-scroll {
@@ -1272,7 +1252,6 @@
       transform: none !important;
     }
 
-    /* Размеры персонажей */
     .panda { width: 100px; height: 110px; }
     .panda-head { width: 82px; height: 72px; }
     .panda-body { width: 72px; height: 55px; }
@@ -1299,29 +1278,31 @@
     .santa-hat-pom { width: 9px; height: 9px; }
     .speech-bubble { max-width: 120px; font-size: 0.55rem; padding: 5px 8px; margin-bottom: 5px; }
 
-    .parrot-scene { width: 90px; height: 110px; }
-    .parrot { width: 42px; height: 62px; margin-bottom: 12px; }
-    .parrot-body { width: 30px; height: 38px; }
-    .parrot-body::after { width: 20px; height: 25px; top: 9px; }
-    .parrot-head { width: 27px; height: 27px; }
-    .parrot-eye { width: 7px; height: 7px; top: 9px; }
+    .parrot-scene { width: 120px; height: 150px; }
+    .parrot { width: 54px; height: 80px; margin-bottom: 14px; }
+    .parrot-body { width: 38px; height: 50px; }
+    .parrot-body::after { width: 25px; height: 30px; top: 13px; }
+    .parrot-head { width: 32px; height: 32px; }
+    .parrot-crest { width: 10px; height: 13px; top: -8px; }
+    .parrot-eye { width: 7px; height: 8px; top: 11px; }
     .parrot-eye.left { left: 6px; }
     .parrot-eye.right { right: 6px; }
-    .parrot-beak { top: 14px; border-left-width: 4px; border-right-width: 4px; border-top-width: 8px; }
-    .parrot-beak::after { top: -7px; left: -2px; border-left-width: 3px; border-right-width: 3px; border-top-width: 5px; }
-    .parrot-crest { width: 9px; height: 11px; top: -5px; }
-    .parrot-wing { width: 12px; height: 21px; top: 25px; }
-    .parrot-tail { height: 16px; bottom: -11px; width: 5px; }
-    .parrot-feet { width: 18px; height: 6px; bottom: 3px; }
-    .parrot-feet::before, .parrot-feet::after { width: 7px; height: 6px; }
-    .parrot-scarf { bottom: 15px; width: 32px; height: 8px; }
-    .parrot-scarf::after { width: 5px; height: 13px; top: 3px; right: -4px; }
-    .branch { width: 100px; height: 8px; bottom: 10px; left: -4px; }
-    .branch-snow { width: 96px; height: 5px; bottom: 15px; }
-    .rowan { width: 32px; height: 38px; bottom: 21px; right: -4px; }
-    .rowan-stem { height: 32px; width: 3px; }
-    .rowan-berry { width: 5px; height: 5px; }
-    .parrot-speech { max-width: 100px; font-size: 0.5rem; padding: 5px 7px; }
+    .parrot-eye::after { width: 3px; height: 3px; top: 2px; left: 2px; }
+    .parrot-eye::before { width: 2px; height: 2px; top: 1px; left: 2px; }
+    .parrot-beak { top: 16px; border-left-width: 5px; border-right-width: 5px; border-top-width: 9px; }
+    .parrot-beak::after { top: -8px; left: -3px; border-left-width: 3px; border-right-width: 3px; border-top-width: 6px; }
+    .parrot-wing { width: 14px; height: 26px; top: 30px; }
+    .parrot-tail { width: 7px; height: 20px; bottom: -12px; }
+    .parrot-feet { width: 20px; height: 7px; bottom: 1px; }
+    .parrot-feet::before, .parrot-feet::after { width: 9px; height: 7px; }
+    .parrot-scarf { bottom: 22px; width: 36px; height: 9px; }
+    .parrot-scarf::after { width: 6px; height: 15px; top: 4px; right: -4px; }
+    .branch { width: 140px; height: 9px; bottom: 12px; left: -8px; }
+    .branch-snow { width: 130px; height: 6px; bottom: 18px; }
+    .rowan { width: 40px; height: 46px; bottom: 22px; right: -4px; }
+    .rowan-stem { height: 40px; width: 3px; }
+    .rowan-berry { width: 6px; height: 6px; }
+    .parrot-speech { max-width: 130px; font-size: 0.62rem; padding: 6px 9px; }
 
     .cat { width: 50px; height: 44px; }
     .cat-body { width: 44px; height: 27px; }
@@ -1345,7 +1326,6 @@
 </style>
 </head>
 <body>
-
   <div class="stars" id="stars"></div>
   <div class="moon"></div>
   <div class="frost-tl"></div>
@@ -1703,7 +1683,6 @@
   </div>
 
   <button class="up-btn" id="upBtn" onclick="scrollToTop()">↑</button>
-
 <script>
   // ===== ЗВЁЗДЫ =====
   const starsEl = document.getElementById('stars');
@@ -2215,6 +2194,8 @@
     document.body.appendChild(b);
     setTimeout(() => b.remove(), 3500);
   }
+
+  // ===== ДЕД МОРОЗ С ОБЛАЧКОМ =====
   function callDedMoroz() {
     const ded = document.getElementById('dedMoroz');
     ded.classList.add('show');
@@ -2400,8 +2381,8 @@
   }
 
   // ===== ПОЗДРАВЛЕНИЯ ДЛЯ ВСЕХ (JSONBin.io) =====
-  const JSONBIN_BIN_ID = '6b312b9820bef432c7480c0e';
-  const JSONBIN_MASTER_KEY = '$2a$10$J73rfcE5iFn9TeuEMrOmSeAq/Pq4i9YGJ2Rt2oqvxtXQlcyKT49eG';
+  const JSONBIN_BIN_ID = 'ВСТАВЬ_СЮДА_BIN_ID';
+  const JSONBIN_MASTER_KEY = 'ВСТАВЬ_СЮДА_MASTER_KEY';
   const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
   const congratsList = document.getElementById('congratsList');
 
@@ -2527,5 +2508,3 @@
 </script>
 </body>
 </html>
-
-
