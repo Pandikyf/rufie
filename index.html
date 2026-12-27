@@ -1095,82 +1095,111 @@
     border-style: solid; border-color: #fff transparent transparent;
   }
 
-  @media (max-width: 600px) {
-    .panda-wrapper { position: relative; bottom: auto; right: auto; top: auto; left: auto; margin: 10px 0; }
-    .parrot-wrapper { position: relative; bottom: auto; left: auto; top: auto; right: auto; margin: 10px 0; }
-    .cat-wrapper { position: relative; top: auto; left: auto; bottom: auto; right: auto; margin: 10px 0; }
-    .panda-wrapper, .parrot-wrapper, .cat-wrapper { transform: none !important; }
-    .pets-row { flex-wrap: nowrap; gap: 6px; }
-    .pets-row .panda-wrapper,
-    .pets-row .parrot-wrapper,
-    .pets-row .cat-wrapper { margin: 0; }
-    .panda { width: 110px; height: 120px; }
-    .panda-head { width: 90px; height: 80px; }
-    .panda-body { width: 80px; height: 60px; }
-    .panda-ear { width: 28px; height: 28px; top: -6px; }
-    .panda-eye-patch { width: 26px; height: 30px; top: 23px; }
-    .panda-eye-patch.left { left: 15px; }
-    .panda-eye-patch.right { right: 15px; }
-    .panda-eye { width: 10px; height: 10px; top: 33px; }
-    .panda-eye.left { left: 22px; }
-    .panda-eye.right { right: 22px; }
-    .panda-nose { width: 14px; height: 10px; top: 50px; }
-    .panda-mouth { top: 60px; width: 20px; height: 10px; }
-    .panda-blush { top: 50px; width: 14px; height: 8px; }
-    .panda-blush.left { left: 12px; }
-    .panda-blush.right { right: 12px; }
-    .panda-paw { width: 24px; height: 17px; }
-    .panda-wave { top: 40px; right: -8px; width: 24px; height: 24px; }
-    .panda-body::before { width: 28px; height: 22px; top: 4px; left: 4px; }
-    .panda-body::after { width: 28px; height: 22px; top: 4px; right: 4px; }
-    .santa-hat { width: 50px; height: 34px; top: -15px; }
-    .santa-hat-body { border-left-width: 22px; border-right-width: 22px; border-bottom-width: 30px; }
-    .santa-hat-brim { width: 48px; height: 9px; }
-    .santa-hat-pom { width: 10px; height: 10px; }
-    .speech-bubble { max-width: 130px; font-size: 0.6rem; padding: 5px 8px; margin-bottom: 6px; }
+    @media (max-width: 600px) {
+    /* Отступ снизу, чтобы контент не залезал под персонажей */
+    section { padding-bottom: 180px; }
+    .content { padding-bottom: 20px; }
 
-    .parrot-scene { width: 100px; height: 125px; }
-    .parrot { width: 48px; height: 70px; margin-bottom: 14px; }
-    .parrot-body { width: 34px; height: 44px; }
-    .parrot-body::after { width: 23px; height: 29px; top: 10px; }
-    .parrot-head { width: 30px; height: 30px; }
-    .parrot-eye { width: 8px; height: 8px; top: 10px; }
-    .parrot-eye.left { left: 7px; }
-    .parrot-eye.right { right: 7px; }
-    .parrot-beak { top: 16px; border-left-width: 5px; border-right-width: 5px; border-top-width: 9px; }
-    .parrot-beak::after { top: -8px; left: -2px; border-left-width: 3px; border-right-width: 3px; border-top-width: 6px; }
-    .parrot-crest { width: 10px; height: 12px; top: -6px; }
-    .parrot-wing { width: 14px; height: 24px; top: 28px; }
-    .parrot-tail { height: 18px; bottom: -12px; width: 6px; }
-    .parrot-feet { width: 20px; height: 7px; bottom: 3px; }
-    .parrot-feet::before, .parrot-feet::after { width: 8px; height: 7px; }
-    .parrot-scarf { bottom: 17px; width: 36px; height: 9px; }
-    .parrot-scarf::after { width: 6px; height: 15px; top: 3px; right: -5px; }
-    .branch { width: 115px; height: 9px; bottom: 12px; left: -5px; }
-    .branch-snow { width: 110px; height: 6px; bottom: 17px; }
-    .rowan { width: 36px; height: 42px; bottom: 24px; right: -5px; }
-    .rowan-stem { height: 36px; width: 3px; }
-    .rowan-berry { width: 6px; height: 6px; }
-    .parrot-speech { max-width: 110px; font-size: 0.55rem; padding: 5px 8px; }
+    /* Персонажи — fixed, как на компе, но подняты выше */
+    .pets-row {
+      position: static;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .panda-wrapper {
+      position: fixed; bottom: 115px; right: 8px; top: auto; left: auto;
+      transform: none !important; margin: 0; z-index: 45;
+    }
+    .parrot-wrapper {
+      position: fixed; bottom: 115px; left: 8px; top: auto; right: auto;
+      transform: none !important; margin: 0; z-index: 45;
+    }
+    .cat-wrapper {
+      position: fixed; bottom: 115px; left: 50%; top: auto;
+      transform: translateX(-50%) !important; margin: 0; z-index: 45;
+    }
 
-    .cat { width: 56px; height: 50px; }
-    .cat-body { width: 50px; height: 30px; }
-    .cat-head { width: 35px; height: 32px; bottom: 22px; }
-    .cat-ear { bottom: 47px; border-left-width: 6px; border-right-width: 6px; border-bottom-width: 12px; }
-    .cat-ear.left { left: 6px; }
-    .cat-ear.right { right: 6px; }
-    .cat-eye { width: 6px; height: 6px; bottom: 12px; }
-    .cat-eye.left { left: 9px; }
-    .cat-eye.right { right: 9px; }
-    .cat-eye::after { width: 3px; height: 3px; }
-    .cat-nose { width: 5px; height: 4px; bottom: 7px; }
-    .cat-whisker { width: 12px; bottom: 8px; }
+    /* При скролле — остаются с пользователем, чуть выше */
+    .parrot-wrapper.on-scroll {
+      bottom: auto; top: 90px; left: 8px; transform: none !important;
+    }
+    .cat-wrapper.on-scroll {
+      bottom: auto; top: 90px; left: 50%; transform: translateX(-50%) !important;
+    }
+    .panda-wrapper.on-scroll {
+      bottom: auto; top: 90px; right: 8px; transform: none !important;
+    }
+
+    /* Уменьшенные размеры */
+    .panda { width: 100px; height: 110px; }
+    .panda-head { width: 82px; height: 72px; }
+    .panda-body { width: 72px; height: 55px; }
+    .panda-ear { width: 25px; height: 25px; top: -5px; }
+    .panda-eye-patch { width: 24px; height: 27px; top: 21px; }
+    .panda-eye-patch.left { left: 14px; }
+    .panda-eye-patch.right { right: 14px; }
+    .panda-eye { width: 9px; height: 9px; top: 30px; }
+    .panda-eye.left { left: 20px; }
+    .panda-eye.right { right: 20px; }
+    .panda-eye::after { width: 5px; height: 5px; top: 2px; left: 2px; }
+    .panda-nose { width: 12px; height: 9px; top: 45px; }
+    .panda-mouth { top: 54px; width: 18px; height: 9px; }
+    .panda-blush { top: 45px; width: 12px; height: 7px; }
+    .panda-blush.left { left: 11px; }
+    .panda-blush.right { right: 11px; }
+    .panda-paw { width: 22px; height: 16px; }
+    .panda-wave { top: 36px; right: -8px; width: 22px; height: 22px; }
+    .panda-body::before { width: 25px; height: 20px; top: 4px; left: 4px; }
+    .panda-body::after { width: 25px; height: 20px; top: 4px; right: 4px; }
+    .santa-hat { width: 46px; height: 31px; top: -14px; }
+    .santa-hat-body { border-left-width: 20px; border-right-width: 20px; border-bottom-width: 28px; }
+    .santa-hat-brim { width: 44px; height: 8px; }
+    .santa-hat-pom { width: 9px; height: 9px; }
+    .speech-bubble { max-width: 120px; font-size: 0.55rem; padding: 5px 8px; margin-bottom: 5px; }
+
+    .parrot-scene { width: 90px; height: 110px; }
+    .parrot { width: 42px; height: 62px; margin-bottom: 12px; }
+    .parrot-body { width: 30px; height: 38px; }
+    .parrot-body::after { width: 20px; height: 25px; top: 9px; }
+    .parrot-head { width: 27px; height: 27px; }
+    .parrot-eye { width: 7px; height: 7px; top: 9px; }
+    .parrot-eye.left { left: 6px; }
+    .parrot-eye.right { right: 6px; }
+    .parrot-beak { top: 14px; border-left-width: 4px; border-right-width: 4px; border-top-width: 8px; }
+    .parrot-beak::after { top: -7px; left: -2px; border-left-width: 3px; border-right-width: 3px; border-top-width: 5px; }
+    .parrot-crest { width: 9px; height: 11px; top: -5px; }
+    .parrot-wing { width: 12px; height: 21px; top: 25px; }
+    .parrot-tail { height: 16px; bottom: -11px; width: 5px; }
+    .parrot-feet { width: 18px; height: 6px; bottom: 3px; }
+    .parrot-feet::before, .parrot-feet::after { width: 7px; height: 6px; }
+    .parrot-scarf { bottom: 15px; width: 32px; height: 8px; }
+    .parrot-scarf::after { width: 5px; height: 13px; top: 3px; right: -4px; }
+    .branch { width: 100px; height: 8px; bottom: 10px; left: -4px; }
+    .branch-snow { width: 96px; height: 5px; bottom: 15px; }
+    .rowan { width: 32px; height: 38px; bottom: 21px; right: -4px; }
+    .rowan-stem { height: 32px; width: 3px; }
+    .rowan-berry { width: 5px; height: 5px; }
+    .parrot-speech { max-width: 100px; font-size: 0.5rem; padding: 5px 7px; }
+
+    .cat { width: 50px; height: 44px; }
+    .cat-body { width: 44px; height: 27px; }
+    .cat-head { width: 31px; height: 28px; bottom: 19px; }
+    .cat-ear { bottom: 42px; border-left-width: 5px; border-right-width: 5px; border-bottom-width: 11px; }
+    .cat-ear.left { left: 5px; }
+    .cat-ear.right { right: 5px; }
+    .cat-eye { width: 5px; height: 5px; bottom: 11px; }
+    .cat-eye.left { left: 8px; }
+    .cat-eye.right { right: 8px; }
+    .cat-eye::after { width: 2px; height: 2px; }
+    .cat-nose { width: 4px; height: 3px; bottom: 6px; }
+    .cat-whisker { width: 10px; bottom: 7px; }
     .cat-whisker.left1 { left: 2px; transform: rotate(-8deg); }
-    .cat-whisker.left2 { left: 2px; bottom: 5px; transform: rotate(8deg); }
+    .cat-whisker.left2 { left: 2px; bottom: 4px; transform: rotate(8deg); }
     .cat-whisker.right1 { right: 2px; transform: rotate(8deg); }
-    .cat-whisker.right2 { right: 2px; bottom: 5px; transform: rotate(-8deg); }
-    .cat-tail { width: 8px; height: 22px; right: -12px; bottom: 2px; transform-origin: bottom right; }
-    .cat-speech { max-width: 105px; font-size: 0.55rem; padding: 5px 8px; margin-bottom: 3px; }
+    .cat-whisker.right2 { right: 2px; bottom: 4px; transform: rotate(-8deg); }
+    .cat-tail { width: 7px; height: 20px; right: -10px; bottom: 2px; transform-origin: bottom right; }
+    .cat-speech { max-width: 95px; font-size: 0.5rem; padding: 5px 7px; margin-bottom: 3px; }
 
     .moon { width: 50px; height: 50px; top: 150px; right: 20px; }
     .santa { width: 150px; height: 40px; }
@@ -1187,7 +1216,7 @@
     .garland { top: 40px; }
     .click-counter { top: 85px; left: 10px; font-size: 0.75rem; padding: 4px 10px; }
     .music-btn { top: 85px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
-    .up-btn { bottom: 70px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
+    .up-btn { bottom: 190px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
     .calendar { grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-cell { font-size: 0.7rem; }
     .family-btn { font-size: 0.78rem; padding: 0.45rem 0.8rem; }
