@@ -388,6 +388,43 @@
     z-index: 70; transition: right 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
   }
+  .ded-speech {
+    position: fixed; right: 240px; top: 40%;
+    background: #fff; color: #222;
+    padding: 16px 22px; border-radius: 22px;
+    font-size: 1.05rem; font-weight: 700; text-align: center;
+    max-width: 280px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    opacity: 0; transform: translateY(10px) scale(0.9);
+    transition: all 0.4s ease;
+    z-index: 9999;
+    pointer-events: none;
+  }
+  .ded-speech.show { opacity: 1; transform: translateY(0) scale(1); }
+  .ded-speech::after {
+    content: ''; position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%);
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 12px solid #fff;
+  }
+  @media (max-width: 600px) {
+    .ded-speech {
+      right: auto; left: 50%; top: 30%;
+      transform: translateX(-50%) translateY(10px) scale(0.9);
+      max-width: 240px; font-size: 0.9rem;
+    }
+    .ded-speech.show { transform: translateX(-50%) translateY(0) scale(1); }
+    .ded-speech::after {
+      right: 50%; top: auto; bottom: -12px;
+      transform: translateX(50%);
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 12px solid #fff;
+      border-bottom: none;
+    }
+  }
+
   .ded-moroz.show { right: 0; pointer-events: auto; }
   .ded-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -1095,43 +1132,119 @@
     border-style: solid; border-color: #fff transparent transparent;
   }
 
-    @media (max-width: 600px) {
-    /* Отступ снизу, чтобы контент не залезал под персонажей */
-    section { padding-bottom: 180px; }
-    .content { padding-bottom: 20px; }
+   @media (max-width: 600px) {
+    /* Отступы */
+    section { padding: 120px 16px 80px; }
+    h1 { font-size: clamp(1.6rem, 8vw, 2.6rem); }
+    .subtitle { font-size: 0.95rem; }
+    .family-btn { font-size: 0.78rem; padding: 0.45rem 0.8rem; }
+    .calendar { grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-cell { font-size: 0.7rem; }
+    .snowman { margin-top: 160px; }
+    .snowman-button { width: 11px; height: 11px; }
+    .snowman-button.b1 { bottom: 190px; }
+    .snowman-button.b2 { bottom: 168px; }
+    .snowman-button.b3 { bottom: 146px; }
+    .frost-tl, .frost-tr, .frost-bl, .frost-br { width: 100px; height: 100px; }
+    .gifts { gap: 8px; }
+    .gift { width: 48px; height: 46px; }
+    .gift-box { width: 48px; height: 32px; }
+    .gift-lid { width: 54px; height: 13px; left: -3px; }
+    .gift-ribbon-v { width: 8px; height: 46px; }
+    .gift-ribbon-h { width: 48px; height: 8px; bottom: 16px; }
+    .gift-bow { width: 18px; height: 13px; }
+    .gift-bow::before, .gift-bow::after { width: 10px; height: 11px; }
+    .moon { width: 50px; height: 50px; top: 150px; right: 20px; }
+    .santa { width: 150px; height: 40px; }
+    .nav-menu {
+      top: 0; left: 0; right: 0; transform: none;
+      border-radius: 0; padding: 6px 8px;
+      background: rgba(0,0,0,0.75);
+      border-bottom: 1px solid rgba(255,215,0,0.3);
+      border-top: none; border-left: none; border-right: none;
+      max-width: 100%; width: 100%;
+      z-index: 70;
+    }
+    .nav-menu a { font-size: 0.65rem; padding: 3px 6px; }
+    .garland { top: 40px; }
+    .click-counter { top: 85px; left: 10px; font-size: 0.75rem; padding: 4px 10px; }
+    .music-btn { top: 85px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
+    .up-btn { bottom: 70px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
 
-    /* Персонажи — fixed, как на компе, но подняты выше */
+    /* Снегурочка */
+    .snegurochka { width: 110px; height: 170px; }
+    .sneg-head { width: 60px; height: 60px; }
+    .sneg-kokoshnik { width: 68px; height: 38px; top: -14px; }
+    .sneg-eye { top: 22px; width: 8px; height: 10px; }
+    .sneg-eye.left { left: 13px; }
+    .sneg-eye.right { right: 13px; }
+    .sneg-lash { top: 18px; width: 10px; height: 2px; }
+    .sneg-lash.left { left: 11px; }
+    .sneg-lash.right { right: 11px; }
+    .sneg-mouth { top: 40px; width: 18px; }
+    .sneg-body { width: 76px; height: 104px; }
+    .sneg-body::before { width: 54px; height: 15px; }
+    .sneg-arm { width: 26px; height: 12px; bottom: 60px; }
+    .sneg-arm.left { left: -15px; }
+    .sneg-arm.right { right: -15px; }
+    .sneg-bow { width: 18px; height: 12px; top: 6px; right: 10px; }
+    .sneg-bow::before, .sneg-bow::after { width: 10px; height: 11px; }
+
+    /* Дед Мороз */
+    .ded-moroz { width: 190px; height: 250px; }
+    .ded-body { width: 120px; height: 120px; }
+    .ded-head { width: 84px; height: 84px; top: 45px; }
+    .ded-beard { width: 100px; height: 110px; top: 72px; }
+    .ded-hat { width: 100px; height: 62px; }
+    .ded-eye { top: 40px; width: 7px; height: 7px; }
+    .ded-eye.left { left: 22px; }
+    .ded-eye.right { right: 22px; }
+    .ded-nose { top: 50px; width: 14px; height: 12px; }
+    .ded-mouth { top: 68px; width: 24px; }
+    .ded-brow { top: 30px; width: 17px; height: 4px; }
+    .ded-brow.left { left: 16px; }
+    .ded-brow.right { right: 16px; }
+    .ded-mustache { width: 54px; height: 16px; top: 58px; }
+    .ded-mustache::before, .ded-mustache::after { width: 27px; height: 14px; }
+    .ded-staff { height: 140px; width: 8px; bottom: 20px; }
+    .ded-arm { width: 30px; height: 60px; top: 125px; }
+    .ded-glove { width: 18px; height: 18px; }
+
+    /* ===== ПЕРСОНАЖИ — В ПОТОКЕ, МЕЖДУ КНОПКАМИ И САЛЮТОМ ===== */
     .pets-row {
-      position: static;
-      display: block;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      margin: 14px 0;
+      flex-wrap: nowrap;
+    }
+    .panda-wrapper, .parrot-wrapper, .cat-wrapper {
+      position: relative !important;
+      bottom: auto !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      transform: none !important;
       margin: 0;
-      padding: 0;
     }
-    .panda-wrapper {
-      position: fixed; bottom: 115px; right: 8px; top: auto; left: auto;
-      transform: none !important; margin: 0; z-index: 45;
-    }
-    .parrot-wrapper {
-      position: fixed; bottom: 115px; left: 8px; top: auto; right: auto;
-      transform: none !important; margin: 0; z-index: 45;
-    }
-    .cat-wrapper {
-      position: fixed; bottom: 115px; left: 50%; top: auto;
-      transform: translateX(-50%) !important; margin: 0; z-index: 45;
-    }
+    .pets-row .cat-wrapper { order: 1; }
+    .pets-row .parrot-wrapper { order: 2; }
+    .pets-row .panda-wrapper { order: 3; }
 
-    /* При скролле — остаются с пользователем, чуть выше */
-    .parrot-wrapper.on-scroll {
-      bottom: auto; top: 90px; left: 8px; transform: none !important;
-    }
+    /* Убираем «уезжание» при скролле на телефоне */
+    .panda-wrapper.on-scroll,
+    .parrot-wrapper.on-scroll,
     .cat-wrapper.on-scroll {
-      bottom: auto; top: 90px; left: 50%; transform: translateX(-50%) !important;
-    }
-    .panda-wrapper.on-scroll {
-      bottom: auto; top: 90px; right: 8px; transform: none !important;
+      position: relative !important;
+      bottom: auto !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      transform: none !important;
     }
 
-    /* Уменьшенные размеры */
+    /* Размеры персонажей */
     .panda { width: 100px; height: 110px; }
     .panda-head { width: 82px; height: 72px; }
     .panda-body { width: 72px; height: 55px; }
@@ -1200,77 +1313,6 @@
     .cat-whisker.right2 { right: 2px; bottom: 4px; transform: rotate(-8deg); }
     .cat-tail { width: 7px; height: 20px; right: -10px; bottom: 2px; transform-origin: bottom right; }
     .cat-speech { max-width: 95px; font-size: 0.5rem; padding: 5px 7px; margin-bottom: 3px; }
-
-    .moon { width: 50px; height: 50px; top: 150px; right: 20px; }
-    .santa { width: 150px; height: 40px; }
-    .nav-menu {
-      top: 0; left: 0; right: 0; transform: none;
-      border-radius: 0; padding: 6px 8px;
-      background: rgba(0,0,0,0.75);
-      border-bottom: 1px solid rgba(255,215,0,0.3);
-      border-top: none; border-left: none; border-right: none;
-      max-width: 100%; width: 100%;
-      z-index: 70;
-    }
-    .nav-menu a { font-size: 0.65rem; padding: 3px 6px; }
-    .garland { top: 40px; }
-    .click-counter { top: 85px; left: 10px; font-size: 0.75rem; padding: 4px 10px; }
-    .music-btn { top: 85px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
-    .up-btn { bottom: 190px; right: 12px; width: 42px; height: 42px; font-size: 1.1rem; }
-    .calendar { grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .cal-cell { font-size: 0.7rem; }
-    .family-btn { font-size: 0.78rem; padding: 0.45rem 0.8rem; }
-    h1 { font-size: clamp(1.6rem, 8vw, 2.6rem); }
-    .subtitle { font-size: 0.95rem; }
-    .snowman { margin-top: 160px; }
-    .snowman-button { width: 11px; height: 11px; }
-    .snowman-button.b1 { bottom: 190px; }
-    .snowman-button.b2 { bottom: 168px; }
-    .snowman-button.b3 { bottom: 146px; }
-    .frost-tl, .frost-tr, .frost-bl, .frost-br { width: 100px; height: 100px; }
-    .gifts { gap: 8px; }
-    .gift { width: 48px; height: 46px; }
-    .gift-box { width: 48px; height: 32px; }
-    .gift-lid { width: 54px; height: 13px; left: -3px; }
-    .gift-ribbon-v { width: 8px; height: 46px; }
-    .gift-ribbon-h { width: 48px; height: 8px; bottom: 16px; }
-    .gift-bow { width: 18px; height: 13px; }
-    .gift-bow::before, .gift-bow::after { width: 10px; height: 11px; }
-    .snegurochka { width: 110px; height: 170px; }
-    .sneg-head { width: 60px; height: 60px; }
-    .sneg-kokoshnik { width: 68px; height: 38px; top: -14px; }
-    .sneg-eye { top: 22px; width: 8px; height: 10px; }
-    .sneg-eye.left { left: 13px; }
-    .sneg-eye.right { right: 13px; }
-    .sneg-lash { top: 18px; width: 10px; height: 2px; }
-    .sneg-lash.left { left: 11px; }
-    .sneg-lash.right { right: 11px; }
-    .sneg-mouth { top: 40px; width: 18px; }
-    .sneg-body { width: 76px; height: 104px; }
-    .sneg-body::before { width: 54px; height: 15px; }
-    .sneg-arm { width: 26px; height: 12px; bottom: 60px; }
-    .sneg-arm.left { left: -15px; }
-    .sneg-arm.right { right: -15px; }
-    .sneg-bow { width: 18px; height: 12px; top: 6px; right: 10px; }
-    .sneg-bow::before, .sneg-bow::after { width: 10px; height: 11px; }
-    .ded-moroz { width: 190px; height: 250px; }
-    .ded-body { width: 120px; height: 120px; }
-    .ded-head { width: 84px; height: 84px; top: 45px; }
-    .ded-beard { width: 100px; height: 110px; top: 72px; }
-    .ded-hat { width: 100px; height: 62px; }
-    .ded-eye { top: 40px; width: 7px; height: 7px; }
-    .ded-eye.left { left: 22px; }
-    .ded-eye.right { right: 22px; }
-    .ded-nose { top: 50px; width: 14px; height: 12px; }
-    .ded-mouth { top: 68px; width: 24px; }
-    .ded-brow { top: 30px; width: 17px; height: 4px; }
-    .ded-brow.left { left: 16px; }
-    .ded-brow.right { right: 16px; }
-    .ded-mustache { width: 54px; height: 16px; top: 58px; }
-    .ded-mustache::before, .ded-mustache::after { width: 27px; height: 14px; }
-    .ded-staff { height: 140px; width: 8px; bottom: 20px; }
-    .ded-arm { width: 30px; height: 60px; top: 125px; }
-    .ded-glove { width: 18px; height: 18px; }
   }
 </style>
 </head>
@@ -2149,6 +2191,17 @@
     const ded = document.getElementById('dedMoroz');
     ded.classList.add('show');
     launchConfetti();
+
+    const old = document.getElementById('dedSpeech');
+    if (old) old.remove();
+
+    const b = document.createElement('div');
+    b.id = 'dedSpeech';
+    b.className = 'ded-speech show';
+    b.textContent = '🎅 С Новым Годом, дорогие друзья! Пусть этот год принесёт счастье, здоровье и удачу!';
+    document.body.appendChild(b);
+
+    setTimeout(() => b.remove(), 6000);
     setTimeout(() => ded.classList.remove('show'), 6000);
   }
 
