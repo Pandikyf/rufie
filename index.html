@@ -168,8 +168,16 @@
     position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
     width: 36px; height: 14px; border-bottom: 3px solid #222; border-radius: 0 0 50% 50%;
   }
-  .snowman-scarf {
-    position: absolute; bottom: 196px; left: 50%; transform: translateX(-50%);
+.snowman-button {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #555 0%, #222 70%, #000 100%);
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
+  z-index: 4;
+}
+.snowman-button.b1 { bottom: 190px; }
+.snowman-button.b2 { bottom: 165px; }
+.snowman-button.b3 { bottom: 140px; }    position: absolute; bottom: 196px; left: 50%; transform: translateX(-50%);
     width: 100px; height: 15px; background: #e63946; border-radius: 6px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     z-index: 5;
@@ -180,6 +188,17 @@
     transform: rotate(6deg);
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
+.snowman-button {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #555 0%, #222 70%, #000 100%);
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
+  z-index: 4;
+}
+.snowman-button.b1 { bottom: 190px; }
+.snowman-button.b2 { bottom: 165px; }
+.snowman-button.b3 { bottom: 140px; }
+
   .snowman-hat {
     position: absolute; bottom: 300px; left: 50%; transform: translateX(-50%);
     width: 80px; height: 50px; background: #222; border-radius: 50% 50% 0 0;
@@ -438,20 +457,22 @@
     content: ''; position: absolute; top: 3px; left: 3px; width: 7px; height: 7px;
     background: radial-gradient(circle at 30% 30%, #333 0%, #000 80%); border-radius: 50%;
   }
-  .parrot-beak {
-    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 9px solid transparent; border-right: 9px solid transparent;
-    border-top: 17px solid #f39c12;
-    border-radius: 3px; z-index: 3;
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-  }
-  .parrot-beak::after {
-    content: ''; position: absolute; top: -15px; left: -5px;
-    width: 0; height: 0;
-    border-left: 5px solid transparent; border-right: 5px solid transparent;
-    border-top: 10px solid #e67e22; border-radius: 2px;
-  }
+
+.parrot-beak {
+  position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 9px solid transparent; border-right: 9px solid transparent;
+  border-top: 17px solid #f39c12;
+  border-radius: 3px; z-index: 3;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+}
+.parrot-beak::after {
+  content: ''; position: absolute; top: -15px; left: -5px;
+  width: 0; height: 0;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 10px solid #e67e22; border-radius: 2px;
+}
+
   .parrot-crest {
     position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
     width: 18px; height: 22px;
@@ -492,16 +513,16 @@
   }
   .parrot-feet::before { left: 2px; } .parrot-feet::after { right: 2px; }
   .parrot-scarf {
-    position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%);
-    width: 66px; height: 14px; background: #d62828; border-radius: 8px; z-index: 4;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  }
-  .parrot-scarf::after {
-    content: ''; position: absolute; top: 6px; right: -8px;
-    width: 10px; height: 28px; background: #d62828; border-radius: 4px;
-    transform: rotate(8deg);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  }
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  width: 64px; height: 14px; background: #d62828; border-radius: 8px; z-index: 4;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.parrot-scarf::after {
+  content: ''; position: absolute; top: 6px; right: -8px;
+  width: 10px; height: 26px; background: #d62828; border-radius: 4px;
+  transform: rotate(8deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
   .parrot-speech {
     background: #fff; color: #222; padding: 10px 14px; border-radius: 18px;
     font-size: 0.9rem; font-weight: 600; max-width: 210px; text-align: center;
@@ -700,6 +721,10 @@
     .family-btn { font-size: 0.82rem; padding: 0.5rem 0.9rem; }
     h1 { font-size: clamp(1.6rem, 8vw, 2.6rem); }
     .subtitle { font-size: 0.95rem; }
+    .snowman-button { width: 11px; height: 11px; }
+    .snowman-button.b1 { bottom: 190px; }
+    .snowman-button.b2 { bottom: 168px; }
+    .snowman-button.b3 { bottom: 146px; }
   }
 </style>
 </head>
@@ -798,7 +823,13 @@
           <div class="snowman-nose"></div>
           <div class="snowman-mouth"></div>
         </div>
-        <div class="snowman-scarf"></div>
+        <div class="snowman-button b1"></div>
+        <div class="snowman-button b2"></div>
+        <div class="snowman-button b3"></div>
+        <div class="snowman-button b1"></div>
+        <div class="snowman-button b2"></div>
+        <div class="snowman-button b3"></div>
+        <div class="snowman-hat"></div>
         <div class="snowman-hat"></div>
       </div>
     </section>
